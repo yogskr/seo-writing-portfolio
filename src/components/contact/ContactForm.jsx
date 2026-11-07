@@ -214,13 +214,19 @@ export function ContactForm({ emailjsConfig }) {
       </button>
 
       {submitStatus === "success" && (
-        <div className="success-message">
+        <div
+          role="status"
+          className="w-full p-2 md:p-4 rounded-md border-2 border-solid border-aurora-nord14 bg-aurora-nord14/30 text-pollar-night-nord0 font-jetbrains-mono md:text-lg"
+        >
           {contactData.sendButton.successMessage}
         </div>
       )}
 
       {submitStatus === "error" && (
-        <div className="error-message">
+        <div
+          role="alert"
+          className="w-full p-2 md:p-4 rounded-md border-2 border-solid border-aurora-nord11 bg-aurora-nord11/20 text-pollar-night-nord0 font-jetbrains-mono md:text-lg"
+        >
           {contactData.sendButton.errorMessage}
         </div>
       )}
