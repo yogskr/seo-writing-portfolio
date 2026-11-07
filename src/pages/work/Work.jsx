@@ -5,7 +5,7 @@ import {
   wordpressArticles,
 } from "../../data";
 import { ArticleCards } from "../../components/cards/Cards";
-import useIsScrolled from "../../hooks/useIsScrolled";
+import { PageHeader } from "../../components/page-header/PageHeader";
 
 const logoBase =
   "w-28 p-1 md:p-2 border-2 border-solid border-pollar-night-nord3 rounded-lg shadow-small bg-snow-storm-nord5";
@@ -47,22 +47,12 @@ function CompanySection({ company, articles, logoClassName }) {
 }
 
 export function Work() {
-  const stickyHeader = useIsScrolled();
-
   return (
     <div className="lg:px-72 lg:py-16 lg:col-span-10 lg:row-span-10">
-      <div className="bg-snow-storm-nord6 p-4 md:p-8 md:pb-4">
-        <section
-          className={`${stickyHeader ? "fixed lg:relative left-0 right-0 rounded-none shadow-none" : "sticky shadow-small"} top-0 flex flex-wrap items-center justify-between gap-4 bg-pollar-night-nord0 text-snow-storm-nord5 p-4 md:px-8 rounded-lg z-50 lg:z-10`}
-        >
-          <h2 className="text-lg md:text-2xl font-bold font-cascadia-code">
-            {workData.header.title}
-          </h2>
-          <p className="text-sm md:text-base text-frost-nord7 tracking-tight md:tracking-normal font-jetbrains-mono">
-            {workData.header.description}
-          </p>
-        </section>
-      </div>
+      <PageHeader
+        title={workData.header.title}
+        description={workData.header.description}
+      />
 
       <div className="grid grid-cols-12 auto-rows-auto gap-y-10 p-4 md:p-8 md:pt-4">
         {companySections.map((section) => (

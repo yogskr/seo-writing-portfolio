@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ContactForm } from "../../components/contact/ContactForm";
 import { ContactInfo } from "../../components/contact/ContactInfo";
 import { contactData } from "../../data";
-import useIsScrolled from "../../hooks/useIsScrolled";
+import { PageHeader } from "../../components/page-header/PageHeader";
 import emailjs from "@emailjs/browser";
 
 // EmailJS configuration, read from .env (see .env.example)
@@ -19,22 +19,12 @@ export function Contact() {
     emailjs.init(emailjsConfig.publicKey);
   }, []);
 
-  const stickyHeader = useIsScrolled();
-
   return (
     <div className="lg:px-72 lg:py-16 lg:col-span-10 lg:row-span-10">
-      <div className="bg-snow-storm-nord6 p-4 md:p-8 md:pb-4">
-        <section
-          className={`${stickyHeader ? "fixed lg:relative left-0 right-0 rounded-none shadow-none" : "sticky shadow-small"} top-0 flex flex-wrap items-center justify-between gap-4 bg-pollar-night-nord0 text-snow-storm-nord5 p-4 md:px-8 rounded-lg z-50 lg:z-10`}
-        >
-          <h2 className="text-lg md:text-2xl font-bold font-cascadia-code text-snow-storm-nord6">
-            {contactData.header.title}
-          </h2>
-          <p className="text-sm md:text-base text-frost-nord7 tracking-tight md:tracking-normal font-jetbrains-mono">
-            {contactData.header.description}
-          </p>
-        </section>
-      </div>
+      <PageHeader
+        title={contactData.header.title}
+        description={contactData.header.description}
+      />
 
       <div className="grid grid-cols-12 auto-rows-auto gap-y-4 gap-x-3 md:gap-8 p-4 md:p-8 md:pt-4">
         {/* Contact Info*/}
