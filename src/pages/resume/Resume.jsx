@@ -36,11 +36,22 @@ export function Resume() {
           </h3>
           <div className="flex flex-wrap items-center justify-start gap-6 h-full">
             {resumeData.techStack.list.map((list) => (
-              <div key={list.id} className="group flex items-center justify-center">
+              <div
+                key={list.id}
+                tabIndex={0}
+                aria-label={list.tech}
+                className="group relative flex items-center justify-center rounded-md focus:outline-2 focus:outline-offset-4 focus:outline-pollar-night-nord0"
+              >
                 <i
                   className={`text-[1.3rem] md:text-3xl text-pollar-night-nord0 ${list.icon}`}
+                  aria-hidden="true"
                 ></i>
-                <p className="hidden lg:relative lg:group-hover:opacity-100 group-focus-within:opacity-100" role="tooltip">{list.tech}</p>
+                <p
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-pollar-night-nord0 px-2 py-1 text-xs font-cascadia-code text-snow-storm-nord5 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100"
+                >
+                  {list.tech}
+                </p>
               </div>
             ))}
           </div>
