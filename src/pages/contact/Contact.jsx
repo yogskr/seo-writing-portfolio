@@ -5,20 +5,19 @@ import { contactData } from "../../data";
 import useIsScrolled from "../../hooks/useIsScrolled";
 import emailjs from "@emailjs/browser";
 
-export function Contact() {
-  // EmailJS configuration - these would typically come from environment variables
-  // For demo purposes, using placeholder values
-  const emailjsConfig = {
-    serviceId: "your_service_id", // Replace with your EmailJS service ID
-    templateId: "your_template_id", // Replace with your EmailJS template ID
-    publicKey: "your_public_key", // Replace with your EmailJS public key
-    toEmail: contactData.directContact.email,
-  };
+// EmailJS configuration, read from .env (see .env.example)
+const emailjsConfig = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+  toEmail: contactData.directContact.email,
+};
 
+export function Contact() {
   useEffect(() => {
     // Initialize EmailJS with public key
     emailjs.init(emailjsConfig.publicKey);
-  }, [emailjsConfig.publicKey]);
+  }, []);
 
   const stickyHeader = useIsScrolled();
 
