@@ -5,7 +5,7 @@ import { FooterDesktop } from "../../components/footer/FooterDesktop";
 
 export function Home() {
   return (
-    <div className="grid lg:grid-rows-subgrid lg:grid-cols-subgrid lg:h-svh min-h-svh gap-4 md:gap-6 p-4 md:p-6 lg:py-30 lg:px-56 lg:col-span-10 lg:row-span-10">
+    <div className="grid lg:grid-rows-subgrid lg:grid-cols-subgrid lg:h-svh min-h-svh gap-4 md:gap-6 p-4 md:p-6 lg:py-16 lg:px-56 lg:col-span-10 lg:row-span-10">
       {/* Hero Section */}
       <header className="col-span-10 row-span-5 md:col-span-5 md:row-span-10 lg:col-span-5 lg:row-span-8 flex flex-col justify-between lg:justify-evenly p-4 md:p-8 lg:p-8 bg-pollar-night-nord0 border-2 border-solid border-pollar-night-nord3 rounded-lg shadow-small">
         <figure className="w-full h-fit rounded-lg col-start-2 flex justify-end">
@@ -78,14 +78,23 @@ export function Home() {
         <h2 className="text-sm md:text-base lg:text-lg text-pollar-night-nord1 font-cascadia-code">
           {homeData.experience.title}
         </h2>
-        <p className="font-bold text-pollar-night-nord0 text-3xl md:text-4xl lg:text-5xl tracking-wide font-jetbrains-mono">
-          {homeData.experience.desc}
-        </p>
+        <span className="lg:flex lg:gap-4">
+          <p className="font-bold text-pollar-night-nord0 text-4xl md:text-4xl lg:text-5xl tracking-wide font-jetbrains-mono">
+            {homeData.experience.desc[0]}
+          </p>
+          <p className="font-bold text-pollar-night-nord0 text-3xl md:text-4xl lg:text-5xl tracking-wide font-jetbrains-mono">
+            {homeData.experience.desc[1]}
+          </p>
+        </span>
       </div>
 
-      {/* Footer Desktop */}
-      <FooterDesktop />
-      <NavBar />
+      <section className="col-span-10 md:col-span-5 row-span-3 md:row-span-2 lg:col-span-10 lg:row-span-1">
+        {/* Navbar Mobile */}
+        <NavBar />
+
+        {/* Footer Desktop */}
+        <FooterDesktop />
+      </section>
     </div>
   );
 }
