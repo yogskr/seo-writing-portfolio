@@ -1,6 +1,14 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { contactData } from "../../data";
+import { FormField } from "./FormField";
+
+const formFields = [
+  { name: "name", type: "text" },
+  { name: "email", type: "email" },
+  { name: "subject", type: "text" },
+  { name: "message", multiline: true },
+];
 
 export function ContactForm({ emailjsConfig }) {
   const [formData, setFormData] = useState({
@@ -106,101 +114,19 @@ export function ContactForm({ emailjsConfig }) {
       onSubmit={handleSubmit}
       className="flex flex-col items-start gap-4 md:gap-6"
     >
-      {/* Name Section */}
-      <div className="flex flex-col gap-4 md:gap-6 w-full border-2 border-solid border-pollar-night-nord3 p-2 md:p-4 rounded-lg">
-        <label
-          htmlFor="name"
-          className="bg-aurora-nord13 px-2 py-1 md:px-4 md:py-2 font-semibold font-jetbrains-mono rounded-md md:text-lg"
-        >
-          {contactData.formFields.name.label}
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          value={formData.name}
+      {formFields.map(({ name, type, multiline }) => (
+        <FormField
+          key={name}
+          name={name}
+          type={type}
+          multiline={multiline}
+          label={contactData.formFields[name].label}
+          placeholder={contactData.formFields[name].placeholder}
+          value={formData[name]}
+          error={errors[name]}
           onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.name ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
-          placeholder={contactData.formFields.name.placeholder}
         />
-        {errors.name && (
-          <span className="p-1 md:p-2 text-sm md:text-base text-aurora-nord11 font-cascadia-code">
-            {errors.name}
-          </span>
-        )}
-      </div>
-
-      {/* Email Section */}
-      <div className="flex flex-col gap-4 md:gap-6 w-full border-2 border-solid border-pollar-night-nord3 p-2 md:p-4 rounded-lg">
-        <label
-          htmlFor="email"
-          className="bg-aurora-nord13 px-2 py-1 md:px-4 md:py-2 font-semibold font-jetbrains-mono rounded-md md:text-lg"
-        >
-          {contactData.formFields.email.label}
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.email ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
-          placeholder={contactData.formFields.email.placeholder}
-        />
-        {errors.email && (
-          <span className="p-1 md:p-2 text-sm md:text-base text-aurora-nord11 font-cascadia-code">
-            {errors.email}
-          </span>
-        )}
-      </div>
-
-      {/* Subject Section */}
-      <div className="flex flex-col gap-4 md:gap-6 w-full border-2 border-solid border-pollar-night-nord3 p-2 md:p-4 rounded-lg">
-        <label
-          htmlFor="subject"
-          className="bg-aurora-nord13 px-2 py-1 md:px-4 md:py-2 font-semibold font-jetbrains-mono rounded-md md:text-lg"
-        >
-          {contactData.formFields.subject.label}
-        </label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.subject ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
-          placeholder={contactData.formFields.subject.placeholder}
-        />
-        {errors.subject && (
-          <span className="p-1 md:p-2 text-sm md:text-base text-aurora-nord11 font-cascadia-code">
-            {errors.subject}
-          </span>
-        )}
-      </div>
-
-      {/* Message Section */}
-      <div className="flex flex-col gap-4 md:gap-6 w-full border-2 border-solid border-pollar-night-nord3 p-2 md:p-4 rounded-lg">
-        <label
-          htmlFor="message"
-          className="bg-aurora-nord13 px-2 py-1 md:px-4 md:py-2 font-semibold font-jetbrains-mono rounded-md md:text-lg"
-        >
-          {contactData.formFields.message.label}
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.message ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
-          placeholder={contactData.formFields.message.placeholder}
-          rows="5"
-        />
-        {errors.message && (
-          <span className="p-1 md:p-2 text-sm md:text-base text-aurora-nord11 font-cascadia-code">
-            {errors.message}
-          </span>
-        )}
-      </div>
+      ))}
 
       <button
         type="submit"
