@@ -35,7 +35,7 @@ export function Home() {
           <a
             href={heroData.downloadResume.link}
             target="_blank"
-            rel="noopener norefrrer"
+            rel="noopener noreferrer"
             className="text-sm md:text-base lg:text-lg font-semibold font-cascadia-code text-pollar-night-nord1"
           >
             {heroData.downloadResume.title}
