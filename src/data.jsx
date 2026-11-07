@@ -354,7 +354,7 @@ export const contactData = {
     ],
   },
   sendButton: {
-    sucessMessage:
+    successMessage:
       "Thank you! Your message has been sent successfully. I'll get back to you soon.",
     errorMessage:
       "Sorry, there was an error sending your message. Please try again or contact me directly.",

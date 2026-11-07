@@ -215,7 +215,7 @@ export function ContactForm({ emailjsConfig }) {
 
       {submitStatus === "success" && (
         <div className="success-message">
-          {contactData.sendButton.sucessMessage}
+          {contactData.sendButton.successMessage}
         </div>
       )}
 
