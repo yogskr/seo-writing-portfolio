@@ -144,7 +144,7 @@ export function ContactForm({ emailjsConfig }) {
           name="email"
           value={formData.email}
           onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.name ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
+          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.email ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
           placeholder={contactData.formFields.email.placeholder}
         />
         {errors.email && (
@@ -168,7 +168,7 @@ export function ContactForm({ emailjsConfig }) {
           name="subject"
           value={formData.subject}
           onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.name ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
+          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.subject ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
           placeholder={contactData.formFields.subject.placeholder}
         />
         {errors.subject && (
@@ -191,7 +191,7 @@ export function ContactForm({ emailjsConfig }) {
           name="message"
           value={formData.message}
           onChange={handleInputChange}
-          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.name ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
+          className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${errors.message ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
           placeholder={contactData.formFields.message.placeholder}
           rows="5"
         />
