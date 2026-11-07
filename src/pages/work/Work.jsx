@@ -1,9 +1,10 @@
-import { workData } from "../../data";
 import {
-  bitdegreeCard,
-  hostingerCard,
-  wordpressCard,
-} from "../../components/cards/Cards";
+  workData,
+  bitdegreeArticles,
+  hostingerArticles,
+  wordpressArticles,
+} from "../../data";
+import { ArticleCards } from "../../components/cards/Cards";
 import useIsScrolled from "../../hooks/useIsScrolled";
 
 export function Work() {
@@ -37,7 +38,7 @@ export function Work() {
               {workData.companies.bitdegree.desc}
             </figcaption>
           </figure>
-          {bitdegreeCard()}
+          <ArticleCards articles={bitdegreeArticles} />
         </div>
 
         {/* Hostinger Cards */}
@@ -52,7 +53,7 @@ export function Work() {
               {workData.companies.hostinger.desc}
             </figcaption>
           </figure>
-          {hostingerCard()}
+          <ArticleCards articles={hostingerArticles} />
         </div>
 
         {/* WordPress Cards*/}
@@ -67,7 +68,7 @@ export function Work() {
               {workData.companies.wordpress.desc}
             </figcaption>
           </figure>
-          {wordpressCard()}
+          <ArticleCards articles={wordpressArticles} />
         </div>
       </div>
     </div>
