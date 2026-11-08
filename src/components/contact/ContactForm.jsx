@@ -16,7 +16,6 @@ export function ContactForm({ emailjsConfig }) {
     email: "",
     subject: "",
     message: "",
-    company: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -80,7 +79,6 @@ export function ContactForm({ emailjsConfig }) {
         from_email: formData.email,
         subject: formData.subject,
         message: formData.message,
-        company: formData.company,
         to_email: emailjsConfig.toEmail,
       };
 
@@ -99,7 +97,6 @@ export function ContactForm({ emailjsConfig }) {
         email: "",
         subject: "",
         message: "",
-        company: "",
       });
     } catch (error) {
       console.error("EmailJS error:", error);
