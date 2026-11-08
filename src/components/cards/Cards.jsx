@@ -15,17 +15,15 @@ export function ArticleCards({ articles }) {
             {article.description}
           </p>
           <hr className="border-dashed" />
-          <button className="lowercase self-end border border-solid border-pollar-night-nord3 bg-aurora-nord13 px-2 py-1 md:px-3 md:py-2 rounded-md md:text-lg">
-            <a
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 md:gap-3 text-pollar-night-nord1 font-semibold font-cascadia-code"
-            >
-              {workData.readMore.title}
-              <i className={workData.readMore.icon}></i>
-            </a>
-          </button>
+          <a
+            href={article.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lowercase self-end flex items-center gap-1.5 md:gap-3 border border-solid border-pollar-night-nord3 bg-aurora-nord13 px-2 py-1 md:px-3 md:py-2 rounded-md md:text-lg text-pollar-night-nord1 font-semibold font-cascadia-code"
+          >
+            {workData.readMore.title}
+            <i className={workData.readMore.icon}></i>
+          </a>
         </div>
       ))}
     </section>
