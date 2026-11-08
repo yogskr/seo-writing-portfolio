@@ -53,9 +53,12 @@ function MainContent({ className }) {
 
   useEffect(() => {
     // Delay scroll to start after AnimatePresence animation begins
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, 500);
+
+    // Cancel a pending scroll if the user navigates again before it fires
+    return () => clearTimeout(timeoutId);
   }, [location.pathname]);
 
   return (
