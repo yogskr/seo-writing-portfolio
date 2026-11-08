@@ -28,19 +28,19 @@ export function Home() {
             </p>
           </div>
         </div>
-        <button className="flex items-center justify-center gap-1.5 md:gap-3 lg:gap-5 bg-aurora-nord12 w-fit px-2 py-1 md:px-4 md:py-2 lg:px-5 lg:py-3 rounded-md text-pollar-night-nord0 hover:bg-aurora-nord14 transition-colors">
+        <a
+          href={heroData.downloadResume.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-1.5 md:gap-3 lg:gap-5 bg-aurora-nord12 w-fit px-2 py-1 md:px-4 md:py-2 lg:px-5 lg:py-3 rounded-md text-pollar-night-nord0 hover:bg-aurora-nord14 transition-colors"
+        >
           <i
             className={`${heroData.downloadResume.icon} text-pollar-nord1 md:text-lg lg:text-xl`}
           ></i>
-          <a
-            href={heroData.downloadResume.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm md:text-base lg:text-lg font-semibold font-cascadia-code text-pollar-night-nord1"
-          >
+          <span className="text-sm md:text-base lg:text-lg font-semibold font-cascadia-code text-pollar-night-nord1">
             {heroData.downloadResume.title}
-          </a>
-        </button>
+          </span>
+        </a>
       </header>
 
       {/* Tagline section */}
