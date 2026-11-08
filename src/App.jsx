@@ -13,9 +13,8 @@ import { Contact } from "./pages/contact/Contact";
 import { Resume } from "./pages/resume/Resume";
 import { NavBarDesktop } from "./components/navigation/NavBarDesktop";
 
-// Pages that should show the navigation bar
-const pagesWithNavBar = ["/work", "/resume", "/contact"];
-const desktopFixedNavPaths = ["/work", "/resume", "/contact"];
+// Pages that show the mobile navigation bar and use the fixed desktop nav
+const subPagePaths = ["/work", "/resume", "/contact"];
 
 // Route configuration
 const routes = [
@@ -90,8 +89,9 @@ function MainContent({ className }) {
 
 function AppContent() {
   const location = useLocation();
-  const showNavBar = pagesWithNavBar.includes(location.pathname);
-  const isDesktopNavFixed = desktopFixedNavPaths.includes(location.pathname);
+  const isSubPage = subPagePaths.includes(location.pathname);
+  const showNavBar = isSubPage;
+  const isDesktopNavFixed = isSubPage;
 
   return (
     <div className={`bg-snow-storm-nord6 min-h-svh ${isDesktopNavFixed ? "lg:pt-20" : ""}`}>
