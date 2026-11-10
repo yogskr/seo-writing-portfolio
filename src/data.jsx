@@ -3,7 +3,7 @@ export const heroData = {
   title: "hello, it's me!",
   author: "Blasius Yoga Puspa Krisanta",
   desc: "I'm a",
-  image: "yoga-krisanta-nord.png",
+  image: "yoga-krisanta-nord.webp",
   downloadResume: {
     title: "Download Resume",
     link: "https://drive.google.com/file/d/1F4hqgSGBV9IjzXLu5PNvXi478bKhG0kQ/view",
@@ -66,17 +66,17 @@ export const workData = {
     bitdegree: {
       title: "BitDegree",
       desc: "Web3 Learning Platform",
-      logo: "bitdegree.png",
+      logo: "bitdegree.webp",
     },
     hostinger: {
       title: "Hostinger",
       desc: "Web Hosting Provider",
-      logo: "hostinger.png",
+      logo: "hostinger.webp",
     },
     wordpress: {
       title: "WordPress.org",
       desc: "Open-Source Content Management System",
-      logo: "wordpress.png",
+      logo: "wordpress.webp",
     },
   },
   readMore: {
