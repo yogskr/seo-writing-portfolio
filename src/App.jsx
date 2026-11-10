@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -8,10 +8,19 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { NavBar } from "./components/navigation/NavBar";
 import { Home } from "./pages/Home";
-import { Work } from "./pages/Work";
-import { Contact } from "./pages/Contact";
-import { Resume } from "./pages/Resume";
 import { NavBarDesktop } from "./components/navigation/NavBarDesktop";
+
+// Home loads with the main bundle; the other pages load as separate chunks.
+// The loaders are kept so the chunks can be prefetched once the app is idle.
+const pageLoaders = {
+  work: () => import("./pages/Work").then((m) => ({ default: m.Work })),
+  resume: () => import("./pages/Resume").then((m) => ({ default: m.Resume })),
+  contact: () =>
+    import("./pages/Contact").then((m) => ({ default: m.Contact })),
+};
+const Work = lazy(pageLoaders.work);
+const Resume = lazy(pageLoaders.resume);
+const Contact = lazy(pageLoaders.contact);
 
 // Pages that show the mobile navigation bar and use the fixed desktop nav
 const subPagePaths = ["/work", "/resume", "/contact"];
@@ -79,7 +88,7 @@ function MainContent({ className }) {
                   transition={pageTransition}
                   className="grid lg:h-svh lg:grid-cols-10 lg:grid-rows-10"
                 >
-                  {route.element}
+                  <Suspense fallback={null}>{route.element}</Suspense>
                 </MotionDiv>
               }
             />
@@ -111,6 +120,19 @@ export default function App() {
   // Scroll to top on initial app load
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Prefetch the lazy page chunks when the browser is idle, so navigating
+  // to them later does not wait on a network request
+  useEffect(() => {
+    const prefetch = () =>
+      Object.values(pageLoaders).forEach((load) => load().catch(() => {}));
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(prefetch);
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(prefetch, 2000);
+    return () => clearTimeout(id);
   }, []);
 
   return (
