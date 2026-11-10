@@ -31,12 +31,19 @@ const companySections = [
 ];
 
 function CompanySection({ company, articles, logoClassName }) {
-  const { logo, title, desc } = workData.companies[company];
+  const { logo, logoWidth, logoHeight, title, desc } =
+    workData.companies[company];
 
   return (
     <div className="col-span-12 flex flex-col items-center gap-4 md:gap-6">
       <figure className="flex items-center w-full gap-4 md:gap-6">
-        <img src={logo} alt={title} className={logoClassName} />
+        <img
+          src={logo}
+          alt={title}
+          width={logoWidth}
+          height={logoHeight}
+          className={logoClassName}
+        />
         <figcaption className="lowercase flex items-center justify-center p-2 text-sm md:text-base font-semibold font-cascadia-code text-pollar-night-nord1 border-2 border-solid border-pollar-night-nord3 w-full h-full rounded-lg shadow-small bg-snow-storm-nord5 text-center">
           {desc}
         </figcaption>

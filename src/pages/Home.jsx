@@ -12,6 +12,8 @@ export function Home() {
           <img
             src={heroData.image}
             alt={heroData.title}
+            width={heroData.imageWidth}
+            height={heroData.imageHeight}
             className="w-28 md:w-48 lg:w-56 h-fit rounded-lg border-2 border-solid border-pollar-night-nord1"
           />
         </figure>
