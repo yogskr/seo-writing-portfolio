@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { ContactForm } from "../../components/contact/ContactForm";
-import { ContactInfo } from "../../components/contact/ContactInfo";
-import { contactData } from "../../data";
-import { PageHeader } from "../../components/page-header/PageHeader";
+import { ContactForm } from "../components/contact/ContactForm";
+import { ContactInfo } from "../components/contact/ContactInfo";
+import { contactData } from "../data";
+import { PageHeader } from "../components/page-header/PageHeader";
 import emailjs from "@emailjs/browser";
 
 // EmailJS configuration, read from .env (see .env.example)

@@ -3,9 +3,9 @@ import {
   bitdegreeArticles,
   hostingerArticles,
   wordpressArticles,
-} from "../../data";
-import { ArticleCards } from "../../components/cards/Cards";
-import { PageHeader } from "../../components/page-header/PageHeader";
+} from "../data";
+import { ArticleCards } from "../components/cards/Cards";
+import { PageHeader } from "../components/page-header/PageHeader";
 
 const logoBase =
   "w-28 p-1 md:p-2 border-2 border-solid border-pollar-night-nord3 rounded-lg shadow-small bg-snow-storm-nord5";

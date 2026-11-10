@@ -7,10 +7,10 @@ import {
 } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { NavBar } from "./components/navigation/NavBar";
-import { Home } from "./pages/home/Home";
-import { Work } from "./pages/work/Work";
-import { Contact } from "./pages/contact/Contact";
-import { Resume } from "./pages/resume/Resume";
+import { Home } from "./pages/Home";
+import { Work } from "./pages/Work";
+import { Contact } from "./pages/Contact";
+import { Resume } from "./pages/Resume";
 import { NavBarDesktop } from "./components/navigation/NavBarDesktop";
 
 // Pages that show the mobile navigation bar and use the fixed desktop nav

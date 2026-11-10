@@ -1,7 +1,7 @@
-import { heroData, homeData } from "../../data";
-import { NavBar } from "../../components/navigation/NavBar";
-import RotatingText from "../../components/rotating-text/RotatingText";
-import { FooterDesktop } from "../../components/footer/FooterDesktop";
+import { heroData, homeData } from "../data";
+import { NavBar } from "../components/navigation/NavBar";
+import RotatingText from "../components/rotating-text/RotatingText";
+import { FooterDesktop } from "../components/footer/FooterDesktop";
 
 export function Home() {
   return (
