@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { NavBar } from "./components/navigation/NavBar";
 import { Home } from "./pages/Home";
 import { NavBarDesktop } from "./components/navigation/NavBarDesktop";
+import { pageMeta } from "./data";
 
 // Home loads with the main bundle; the other pages load as separate chunks.
 // The loaders are kept so the chunks can be prefetched once the app is idle.
@@ -104,6 +105,15 @@ function AppContent() {
   const isSubPage = subPagePaths.includes(location.pathname);
   const showNavBar = isSubPage;
   const isDesktopNavFixed = isSubPage;
+
+  // Update the existing meta description in index.html for the current route
+  // (rendering a new <meta> would add a second tag instead of replacing it)
+  useEffect(() => {
+    const { description } = pageMeta[location.pathname] ?? pageMeta["/"];
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+  }, [location.pathname]);
 
   return (
     <div className={`bg-snow-storm-nord6 min-h-svh ${isDesktopNavFixed ? "lg:pt-20" : ""}`}>

@@ -377,3 +377,23 @@ export const contactData = {
     ],
   },
 };
+
+// Meta description for each route (the "/" entry matches index.html)
+export const pageMeta = {
+  "/": {
+    description:
+      "Blasius Yoga Puspa Krisanta is an SEO specialist with 4+ years of experience driving organic growth for ERP, AI, Web3, SaaS, and web development brands.",
+  },
+  "/work": {
+    description:
+      "Published and ranking SEO articles by Blasius Yoga Puspa Krisanta for BitDegree, Hostinger, and WordPress.org.",
+  },
+  "/resume": {
+    description:
+      "Resume of Blasius Yoga Puspa Krisanta: SEO specialist at Doodex, an Odoo Official Partner, and former news writer and editor at BitDegree.",
+  },
+  "/contact": {
+    description:
+      "Work with Blasius Yoga Puspa Krisanta on SEO content and strategy. Send a project inquiry or connect on LinkedIn, Threads, or GitHub.",
+  },
+};
