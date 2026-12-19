@@ -47,10 +47,6 @@
 }
 
 @theme {
-  /* font family */
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-
   /* colors shared by both themes */
   --color-ink: #2e3440;
   --color-snow: #eceff4;
@@ -58,6 +54,10 @@
 }
 
 @theme inline {
+  /* font families, loaded in astro.config.js */
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+
   --color-page: var(--theme-page);
   --color-tile: var(--theme-tile);
   --color-tile-raised: var(--theme-tile-raised);
