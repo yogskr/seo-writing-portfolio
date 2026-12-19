@@ -13,7 +13,7 @@ export const heroData = {
   promiseHighlight: "organic search and AI answers.",
   desc: "SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development.",
   author: "Blasius Yoga Puspa Krisanta",
-  role: `${siteData.role} · Doodex`,
+  role: siteData.role,
   image: "/yoga-krisanta-nord.webp",
   imageWidth: 670,
   imageHeight: 738,

@@ -5,7 +5,8 @@
 /* Light theme (default), based on https://www.nordtheme.com/docs/colors-and-palettes.
    Its accents are darker than Nord's so text stays readable. */
 :root {
-  color-scheme: light;
+  /* `only` stops mobile browsers from darkening the light theme themselves */
+  color-scheme: only light;
 
   --theme-page: #e5e9f0;
   --theme-tile: #fbfcfd;
