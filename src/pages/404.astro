@@ -1,0 +1,21 @@
+---
+import { MoreLink } from "../components/section-title/SectionTitle";
+import { pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout {...pageMeta.notFound} isIndexed={false}>
+  <section class="tile flex min-h-[50svh] flex-col justify-center gap-4 bg-linear-160 from-tile-glow to-tile to-60%">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="text-4xl leading-none font-bold tracking-tight md:text-6xl">
+      Page not found
+    </h1>
+    <p class="max-w-[48ch] text-soft md:text-lg">
+      {pageMeta.notFound.description}
+    </p>
+    <div class="flex flex-wrap gap-x-5">
+      <MoreLink title="Home" url="/" />
+      <MoreLink title="Published work" url="/work" />
+    </div>
+  </section>
+</BaseLayout>

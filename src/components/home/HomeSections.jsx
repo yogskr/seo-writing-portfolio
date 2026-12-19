@@ -1,15 +1,6 @@
-import { Link } from "react-router-dom";
-
-import {
-  contactData,
-  featuredArticles,
-  homeData,
-  resumeData,
-  workData,
-} from "../../data";
+import { featuredArticles, homeData, resumeData, workData } from "../../data";
 import { ArticleCard } from "../cards/Cards";
-import { SocialLinks } from "../contact/SocialLinks";
-import { Icon } from "../icon/Icon";
+import { SectionTitle } from "../section-title/SectionTitle";
 import { TechStack } from "../tech-stack/TechStack";
 
 const recentRoles = homeData.resume.roleIds.map((roleId) =>
@@ -92,49 +83,5 @@ export function ExperienceAndTools() {
       </section>
       <TechStack className="col-span-2 md:col-span-4" />
     </>
-  );
-}
-
-export function ContactBanner() {
-  const availability = contactData.availability.description
-    .map((job) => job.name)
-    .join(" · ");
-
-  return (
-    <section className="tile col-span-full flex flex-col items-start justify-between gap-6 border-frost bg-frost text-ink lg:flex-row lg:items-center">
-      <div>
-        <p className="eyebrow text-ink">{availability}</p>
-        <h2 className="mt-1 text-3xl leading-tight font-bold tracking-tight lg:text-[2.6rem]">
-          {homeData.contact.title}
-        </h2>
-      </div>
-      <div className="flex flex-wrap gap-2.5">
-        <Link
-          to={homeData.contact.link.url}
-          className="button bg-ink text-snow focus-visible:outline-ink"
-        >
-          <Icon name="send" />
-          {homeData.contact.link.title}
-        </Link>
-        <SocialLinks linkClassName="bg-ink/12 hover:bg-ink/20 focus-visible:outline-ink" />
-      </div>
-    </section>
-  );
-}
-
-function SectionTitle({ title, link }) {
-  return (
-    <div className="col-span-full flex items-end justify-between px-1 pt-6 md:pt-10">
-      <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
-        {title}
-      </h2>
-      <Link
-        to={link.url}
-        className="flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
-      >
-        {link.title}
-        <Icon name="arrow" />
-      </Link>
-    </div>
   );
 }

@@ -1,0 +1,53 @@
+---
+import { siteData } from "../../data";
+import {
+  createGraph,
+  createPerson,
+  createWebPage,
+  createWebsite,
+} from "../../lib/structured-data";
+import { toAbsoluteUrl, toCleanPath } from "../../lib/urls";
+
+const SOCIAL_IMAGE = { path: "/og-image.png", width: 1200, height: 630 };
+
+const {
+  title,
+  description,
+  pageType = "WebPage",
+  isIndexed = true,
+} = Astro.props;
+
+const site = Astro.site;
+const url = toAbsoluteUrl(toCleanPath(Astro.url.pathname), site);
+const imageUrl = toAbsoluteUrl(SOCIAL_IMAGE.path, site);
+
+const graph = createGraph([
+  createWebsite(site),
+  createPerson(site),
+  createWebPage({ type: pageType, url, title, description, site }),
+]);
+// Stops a "</script>" inside the copy from ending the tag early
+const jsonLd = JSON.stringify(graph).replaceAll("<", "\\u003c");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{isIndexed ? (
+  <>
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </>
+) : (
+  <meta name="robots" content="noindex, follow" />
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteData.name} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(SOCIAL_IMAGE.width)} />
+<meta property="og:image:height" content={String(SOCIAL_IMAGE.height)} />
+<meta property="og:image:alt" content={`${siteData.name}, ${siteData.role}`} />
+<meta name="twitter:card" content="summary_large_image" />

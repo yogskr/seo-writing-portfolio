@@ -1,0 +1,9 @@
+---
+import { Work } from "../components/work/Work";
+import { pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout {...pageMeta.work} pageType="CollectionPage">
+  <Work />
+</BaseLayout>
