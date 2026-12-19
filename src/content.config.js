@@ -16,7 +16,7 @@ const blog = defineCollection({
       // Required to publish; a draft can leave it out
       publishedDate: z.coerce.date().optional(),
       updatedDate: z.coerce.date().optional(),
-      // Posts stay out of builds until this is set to false
+      // Posts stay off the live site until this is set to false
       draft: z.boolean().default(true),
       // Short answer shown in the "In short" box above the article
       summary: z.string().optional(),

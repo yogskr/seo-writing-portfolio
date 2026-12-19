@@ -1,12 +1,18 @@
 import { getCollection } from "astro:content";
 
+import { shouldShowDrafts } from "./drafts.js";
 import { sortNewestFirst } from "./posts.js";
 
-/** Drafts are visible in `npm run dev` only, never in a build. */
+const areDraftsVisible = shouldShowDrafts({
+  isDev: import.meta.env.DEV,
+  // Set by Cloudflare Workers Builds
+  branch: process.env.WORKERS_CI_BRANCH,
+});
+
 export async function getVisiblePosts() {
   const posts = await getCollection(
     "blog",
-    ({ data }) => import.meta.env.DEV || !data.draft,
+    ({ data }) => areDraftsVisible || !data.draft,
   );
 
   return sortNewestFirst(posts);
