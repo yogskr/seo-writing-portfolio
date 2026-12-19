@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import { toBuiltFilePath } from "./src/lib/urls.js";
 
@@ -15,6 +15,25 @@ export default defineConfig({
   build: { format: "file" },
   trailingSlash: "never",
   prefetch: { prefetchAll: true },
+  // Downloaded at build time and served from this site
+  fonts: [
+    {
+      name: "Space Grotesk",
+      cssVariable: "--font-space-grotesk",
+      provider: fontProviders.google(),
+      weights: ["400 700"],
+      styles: ["normal"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+    {
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
+      provider: fontProviders.google(),
+      weights: ["400 500"],
+      styles: ["normal"],
+      fallbacks: ["monospace"],
+    },
+  ],
   integrations: [react(), sitemap({ filter: isIndexable })],
   markdown: { shikiConfig: { theme: "nord" } },
   vite: { plugins: [tailwindcss()] },
