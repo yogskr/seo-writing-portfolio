@@ -1,6 +1,8 @@
 ---
 import "../index.css";
 
+import { Font } from "astro:assets";
+
 import SeoTags from "../components/layout/SeoTags.astro";
 import { BottomNav } from "../components/navigation/BottomNav";
 import { TopBar } from "../components/navigation/TopBar";
@@ -37,12 +39,8 @@ const currentPath = toCleanPath(Astro.url.pathname);
     </script>
     <SeoTags {...Astro.props} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" preload />
   </head>
   <body>
     <div class="mx-auto min-h-svh max-w-7xl px-3 pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 md:pt-5 md:pb-10">
