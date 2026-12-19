@@ -1,16 +1,38 @@
-# React + Vite
+# yogaonpage.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio of Blasius Yoga Puspa Krisanta, built with
+[Astro](https://astro.build) and Tailwind CSS. The contact form is the only part
+that runs React in the browser.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Use the Node.js version in `.nvmrc` (`nvm use`).
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and fill in the EmailJS values.
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command                | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Local server                                           |
+| `npm run build`        | Builds the site into `dist/`                           |
+| `npx wrangler dev`     | Serves `dist/` as Cloudflare does; start after a build |
+| `npm run lint`         | Checks the code with ESLint                            |
+| `npm run format:check` | Checks the formatting with Prettier                    |
+| `npm test`             | Runs the unit tests                                    |
 
-## Expanding the ESLint configuration
+## Content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Page copy lives in `src/data.jsx`.
+
+## Deployment
+
+Cloudflare Workers builds every push:
+
+- `main` is the live site.
+- `staging` is a preview of the blog version at its own URL. Cloudflare sends a `noindex`
+  header for preview URLs on `workers.dev`.
+
+Merge fixes made on `main` into `staging`, so that they are not lost at the next
+release. The `PUBLIC_EMAILJS_*` values must be set in Cloudflare as build variables,
+for production and for previews.

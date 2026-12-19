@@ -1,3 +1,11 @@
+// Used in page titles and structured data
+export const siteData = {
+  name: "Yoga Krisanta",
+  locality: "Yogyakarta",
+  countryCode: "ID",
+  role: "SEO & Digital Marketing Specialist",
+};
+
 // Hero data
 export const heroData = {
   status: "Open to work",
@@ -5,8 +13,8 @@ export const heroData = {
   promiseHighlight: "organic search and AI answers.",
   desc: "SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development.",
   author: "Blasius Yoga Puspa Krisanta",
-  role: "SEO & Digital Marketing Specialist · Doodex",
-  image: "yoga-krisanta-nord.webp",
+  role: `${siteData.role} · Doodex`,
+  image: "/yoga-krisanta-nord.webp",
   imageWidth: 670,
   imageHeight: 738,
   contact: {
@@ -88,21 +96,21 @@ export const workData = {
     bitdegree: {
       title: "BitDegree",
       desc: "Web3 Learning Platform",
-      logo: "bitdegree.webp",
+      logo: "/bitdegree.webp",
       logoWidth: 300,
       logoHeight: 203,
     },
     hostinger: {
       title: "Hostinger",
       desc: "Web Hosting Provider",
-      logo: "hostinger.webp",
+      logo: "/hostinger.webp",
       logoWidth: 375,
       logoHeight: 254,
     },
     wordpress: {
       title: "WordPress.org",
       desc: "Open-Source Content Management System",
-      logo: "wordpress.webp",
+      logo: "/wordpress.webp",
       logoWidth: 320,
       logoHeight: 240,
     },
@@ -504,22 +512,30 @@ export const contactData = {
   },
 };
 
-// Meta description for each route (the "/" entry matches index.html)
+// Title and meta description for each page
 export const pageMeta = {
-  "/": {
+  home: {
+    title: "Yoga Krisanta | SEO & Digital Marketing Specialist",
     description:
       "Blasius Yoga Puspa Krisanta is an SEO and digital marketing specialist with 5+ years of experience in SEO, GEO, and content writing for global technology companies.",
   },
-  "/work": {
+  work: {
+    title: "Published Work | Yoga Krisanta",
     description:
       "Published and ranking SEO articles by Blasius Yoga Puspa Krisanta for BitDegree, Hostinger, and WordPress.org.",
   },
-  "/resume": {
+  resume: {
+    title: "Resume | Yoga Krisanta",
     description:
       "Resume of Blasius Yoga Puspa Krisanta: SEO & Digital Marketing Specialist at Doodex, an Odoo Official Partner, and former news writer and editor at BitDegree.",
   },
-  "/contact": {
+  contact: {
+    title: "Contact | Yoga Krisanta",
     description:
       "Work with Blasius Yoga Puspa Krisanta on SEO content and strategy. Send a project inquiry or connect on LinkedIn, Threads, or GitHub.",
+  },
+  notFound: {
+    title: "Page not found | Yoga Krisanta",
+    description: "This page does not exist or has moved.",
   },
 };

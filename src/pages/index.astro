@@ -1,0 +1,24 @@
+---
+import { ContactBanner } from "../components/contact/ContactBanner";
+import { Hero, Portrait } from "../components/home/Hero";
+import {
+  ExperienceAndTools,
+  SelectedWork,
+  Specialty,
+  Stats,
+} from "../components/home/HomeSections";
+import { pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout {...pageMeta.home}>
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
+    <Hero />
+    <Portrait />
+    <Stats />
+    <Specialty />
+    <SelectedWork />
+    <ExperienceAndTools />
+    <ContactBanner />
+  </div>
+</BaseLayout>

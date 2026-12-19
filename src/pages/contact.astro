@@ -1,0 +1,37 @@
+---
+import { ContactForm } from "../components/contact/ContactForm";
+import { ContactInfo } from "../components/contact/ContactInfo";
+import { PageHeader } from "../components/page-header/PageHeader";
+import { contactData, pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { header, formFields, availability } = contactData;
+---
+
+<BaseLayout {...pageMeta.contact} pageType="ContactPage">
+  <div class="flex flex-col gap-3 md:gap-4">
+    <PageHeader title={header.title} description={header.description} />
+
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+      <section class="tile md:col-span-2">
+        <h2 class="mb-5 text-2xl font-bold tracking-tight">
+          {formFields.title}
+        </h2>
+        <ContactForm client:load />
+      </section>
+
+      <div class="flex flex-col gap-3 md:gap-4">
+        <ContactInfo contactData={contactData} />
+
+        <section class="tile">
+          <h2 class="eyebrow">{availability.title}</h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {availability.description.map(({ name }) => (
+              <li class="chip">{name}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

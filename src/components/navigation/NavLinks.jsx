@@ -1,43 +1,45 @@
-import { motion } from "motion/react";
-import { Link, useLocation } from "react-router-dom";
-
 import { navData } from "../../data";
 import { Icon } from "../icon/Icon";
 
-const MotionSpan = motion.span;
-
-const PILL_TRANSITION = { duration: 0.3, ease: "easeOut" };
-
-/** The highlight behind the current link slides between links of one pillId. */
-export function NavLinks({ pillId, pillRadius, listClassName, linkClassName }) {
-  const { pathname } = useLocation();
-
+/**
+ * The highlight behind the current link slides between pages through CSS view
+ * transitions, so each nav needs its own navId to keep the names unique.
+ */
+export function NavLinks({
+  navId,
+  currentPath,
+  listClassName,
+  linkClassName,
+  pillClassName,
+}) {
   return (
-    <ul className={`isolate ${listClassName}`}>
-      {navData.links.map((link) => {
-        const isCurrent = pathname === link.url;
-
-        return (
-          <li key={link.id}>
-            <Link
-              to={link.url}
-              aria-current={isCurrent ? "page" : undefined}
-              className={`relative flex items-center font-medium transition-colors ${linkClassName} ${isCurrent ? "text-ink" : "text-soft hover:text-main"}`}
+    <ul className={listClassName}>
+      {navData.links.map((link) => (
+        <li key={link.id}>
+          <a
+            href={link.url}
+            aria-current={currentPath === link.url ? "page" : undefined}
+            className={`group relative flex items-center font-medium text-soft transition-colors hover:text-main aria-[current]:text-ink ${linkClassName}`}
+          >
+            <span
+              data-highlight
+              aria-hidden="true"
+              style={{ viewTransitionName: `${navId}-pill` }}
+              className={`absolute inset-0 hidden bg-frost group-aria-[current]:block ${pillClassName}`}
+            />
+            <span
+              style={{
+                viewTransitionName: `${navId}-${link.id}`,
+                viewTransitionClass: "nav-label",
+              }}
+              className="relative z-10 flex items-center gap-[inherit] [flex-direction:inherit]"
             >
-              {isCurrent && (
-                <MotionSpan
-                  layoutId={pillId}
-                  transition={PILL_TRANSITION}
-                  style={{ borderRadius: pillRadius }}
-                  className="absolute inset-0 bg-frost"
-                />
-              )}
-              <Icon name={link.icon} className="relative z-10 size-5" />
-              <span className="relative z-10">{link.name}</span>
-            </Link>
-          </li>
-        );
-      })}
+              <Icon name={link.icon} />
+              {link.name}
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

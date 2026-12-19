@@ -9,7 +9,13 @@ export function CompanyLogo({ company, className = "size-12 p-1.5" }) {
     <span
       className={`grid shrink-0 place-items-center rounded-xl bg-snow ${className}`}
     >
-      <img src={logo} alt="" width={logoWidth} height={logoHeight} />
+      <img
+        src={logo}
+        alt=""
+        width={logoWidth}
+        height={logoHeight}
+        loading="lazy"
+      />
     </span>
   );
 }

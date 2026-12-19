@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import { heroData } from "../../data";
 import { Icon } from "../icon/Icon";
 
@@ -19,13 +17,13 @@ export function Hero() {
           {heroData.desc}
         </p>
         <div className="mt-6 flex flex-wrap gap-2.5">
-          <Link
-            to={heroData.contact.url}
+          <a
+            href={heroData.contact.url}
             className="button grow bg-frost text-ink hover:brightness-108 md:grow-0"
           >
             {heroData.contact.title}
             <Icon name="arrow" />
-          </Link>
+          </a>
           <a
             href={heroData.downloadResume.link}
             target="_blank"
@@ -44,12 +42,13 @@ export function Hero() {
 /** Stays dark in both themes because the portrait has a dark background. */
 export function Portrait() {
   return (
-    <figure className="relative col-span-2 aspect-square overflow-hidden rounded-[1.25rem] border border-line bg-ink md:col-span-5 md:aspect-auto">
+    <figure className="portrait relative col-span-2 aspect-square overflow-hidden rounded-[1.25rem] border border-line bg-ink md:col-span-5 md:aspect-auto">
       <img
         src={heroData.image}
         alt={`Portrait of ${heroData.author}`}
         width={heroData.imageWidth}
         height={heroData.imageHeight}
+        fetchPriority="high"
         className="absolute inset-0 size-full object-cover object-top"
       />
       <figcaption className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-xl bg-ink/90 px-3.5 py-2 text-snow">

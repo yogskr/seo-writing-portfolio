@@ -1,5 +1,5 @@
-import { PageHeader } from "../components/page-header/PageHeader";
-import { resumeData } from "../data";
+import { PageHeader } from "../page-header/PageHeader";
+import { resumeData } from "../../data";
 
 export function Resume() {
   return (
