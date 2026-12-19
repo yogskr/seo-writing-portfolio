@@ -1,31 +1,10 @@
-/* Space Grotesk and JetBrains Mono */
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
-/* Dark theme (default), reference: https://www.nordtheme.com/docs/colors-and-palettes */
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+/* Light theme (default), based on https://www.nordtheme.com/docs/colors-and-palettes.
+   Its accents are darker than Nord's so text stays readable. */
 :root {
-  color-scheme: dark;
-
-  --theme-page: #242933;
-  --theme-tile: #2e3440;
-  --theme-tile-raised: #3b4252;
-  --theme-tile-glow: #3b4252;
-  --theme-line: #434c5e;
-  --theme-main: #eceff4;
-  --theme-soft: #c4cbd8;
-  --theme-muted: #abb5c6;
-  --theme-accent: #88c0d0;
-  --theme-positive: #a3be8c;
-  --theme-positive-tint: #a3be8c1f;
-  --theme-highlight: #ebcb8b;
-  --theme-danger: #f0a3aa;
-  --theme-focus: #ebcb8b;
-  --theme-tile-shadow: none;
-}
-
-/* Light theme: accents are darker than Nord's so text stays readable */
-:root[data-theme="light"] {
   color-scheme: light;
 
   --theme-page: #e5e9f0;
@@ -40,9 +19,32 @@
   --theme-positive: #426029;
   --theme-positive-tint: #a3be8c40;
   --theme-highlight: #86600f;
+  --theme-plum: #7b4a74;
   --theme-danger: #9c2f3a;
   --theme-focus: #33678a;
   --theme-tile-shadow: 0 1px 2px #2e34400f, 0 6px 18px #2e34400d;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-page: #242933;
+  --theme-tile: #2e3440;
+  --theme-tile-raised: #3b4252;
+  --theme-tile-glow: #3b4252;
+  --theme-line: #434c5e;
+  --theme-main: #eceff4;
+  --theme-soft: #c4cbd8;
+  --theme-muted: #abb5c6;
+  --theme-accent: #88c0d0;
+  --theme-positive: #a3be8c;
+  --theme-positive-tint: #a3be8c1f;
+  --theme-highlight: #ebcb8b;
+  --theme-plum: #cba6c5;
+  --theme-danger: #f0a3aa;
+  --theme-focus: #ebcb8b;
+  --theme-tile-shadow: none;
 }
 
 @theme {
@@ -54,6 +56,7 @@
   --color-ink: #2e3440;
   --color-snow: #eceff4;
   --color-frost: #88c0d0;
+  --color-code: #242933;
 }
 
 @theme inline {
@@ -69,6 +72,7 @@
   --color-positive: var(--theme-positive);
   --color-positive-tint: var(--theme-positive-tint);
   --color-highlight: var(--theme-highlight);
+  --color-plum: var(--theme-plum);
   --color-danger: var(--theme-danger);
   --color-focus: var(--theme-focus);
 }
@@ -136,4 +140,51 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
+}
+
+/* Code with a caption: dark in both themes, like the portrait */
+.code-figure {
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background-color: var(--color-code);
+
+  figcaption {
+    border-bottom: 1px solid #4c566a;
+    padding: 0.625rem 1.125rem;
+    color: #c4cbd8;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  pre {
+    /* Shiki sets its own background inline */
+    background-color: transparent !important;
+    padding: 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .tile,
+  main .portrait {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Fades between pages and slides the nav highlight, where supported */
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* Keeps link labels above the highlight while it slides */
+::view-transition-group(*.nav-label) {
+  z-index: 1;
 }

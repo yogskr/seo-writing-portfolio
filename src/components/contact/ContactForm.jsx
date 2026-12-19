@@ -1,8 +1,17 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+
 import { contactData } from "../../data";
 import { Icon } from "../icon/Icon";
 import { FormField } from "./FormField";
+
+// EmailJS configuration, read from .env (see .env.example)
+const emailjsConfig = {
+  serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY,
+  toEmail: contactData.directContact.email,
+};
 
 const formFields = [
   { name: "name", type: "text" },
@@ -11,7 +20,7 @@ const formFields = [
   { name: "message", multiline: true },
 ];
 
-export function ContactForm({ emailjsConfig }) {
+export function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -108,7 +117,13 @@ export function ContactForm({ emailjsConfig }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col items-start gap-5">
+    // `post` keeps the message out of the URL if the form is sent before the
+    // script has loaded
+    <form
+      method="post"
+      onSubmit={handleSubmit}
+      className="flex flex-col items-start gap-5"
+    >
       {formFields.map(({ name, type, multiline }) => (
         <FormField
           key={name}

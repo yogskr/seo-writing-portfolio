@@ -1,0 +1,24 @@
+---
+import SelectedArticles from "../components/blog/SelectedArticles.astro";
+import Skills from "../components/blog/Skills.astro";
+import { ContactBanner } from "../components/contact/ContactBanner";
+import { Hero, Portrait } from "../components/home/Hero";
+import { About, SelectedWork } from "../components/home/HomeSections";
+import { pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout {...pageMeta.home}>
+  <div class="grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-4">
+    <Hero />
+    <Portrait />
+    <SelectedArticles />
+    <About />
+    <SelectedWork />
+    <Skills />
+    <ContactBanner />
+  </div>
+</BaseLayout>
+<script>
+  import "../scripts/home-nav.js";
+</script>

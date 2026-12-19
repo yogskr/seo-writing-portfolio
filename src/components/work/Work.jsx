@@ -1,11 +1,11 @@
-import { ArticleCard, CompanyLogo } from "../components/cards/Cards";
-import { PageHeader } from "../components/page-header/PageHeader";
+import { ArticleCard, CompanyLogo } from "../cards/Cards";
+import { PageHeader } from "../page-header/PageHeader";
 import {
   workData,
   bitdegreeArticles,
   hostingerArticles,
   wordpressArticles,
-} from "../data";
+} from "../../data";
 
 // Each company shown on the page, with its articles
 const companySections = [

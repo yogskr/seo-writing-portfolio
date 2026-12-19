@@ -1,0 +1,9 @@
+---
+import { Resume } from "../components/resume/Resume";
+import { pageMeta } from "../data";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout {...pageMeta.resume} pageType="ProfilePage">
+  <Resume />
+</BaseLayout>

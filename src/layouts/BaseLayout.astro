@@ -1,0 +1,72 @@
+---
+import "../index.css";
+
+import Footer from "../components/layout/Footer.astro";
+import SeoTags from "../components/layout/SeoTags.astro";
+import { BottomNav } from "../components/navigation/BottomNav";
+import { TopBar } from "../components/navigation/TopBar";
+import { siteData } from "../data";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "../lib/theme";
+import { toCleanPath } from "../lib/urls";
+
+// Takes the props of SeoTags.astro
+const currentPath = toCleanPath(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth" data-theme={DEFAULT_THEME}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script is:inline define:vars={{ THEME_STORAGE_KEY }}>
+      /* global THEME_STORAGE_KEY */
+      // Applies a saved theme before the first paint
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Saved theme could not be read:", error);
+      }
+    </script>
+    <SeoTags {...Astro.props} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteData.name}: Blog`}
+      href="/rss.xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="mx-auto min-h-svh max-w-7xl px-3 pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 md:pt-5 md:pb-10">
+      <a
+        href="#main"
+        class="button sr-only bg-frost text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      >
+        Skip to content
+      </a>
+      <TopBar currentPath={currentPath} />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+      <BottomNav currentPath={currentPath} />
+    </div>
+    <script>
+      import "../scripts/theme-switch.js";
+    </script>
+  </body>
+</html>
