@@ -1,0 +1,39 @@
+---
+import PostList from "../../../components/blog/PostList.astro";
+import { blogCategories, blogData, siteData } from "../../../data";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getPostsInCategory } from "../../../lib/blog";
+import { createBreadcrumbs } from "../../../lib/structured-data";
+import { getCategoryPath } from "../../../lib/urls";
+
+export async function getStaticPaths() {
+  return Promise.all(
+    blogCategories.map(async (category) => ({
+      params: { category: category.id },
+      props: { category, posts: await getPostsInCategory(category.id) },
+    })),
+  );
+}
+
+const { category, posts } = Astro.props;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: blogData.title, path: "/blog" },
+  { name: category.name, path: getCategoryPath(category.id) },
+];
+---
+
+{/* An empty category stays out of search results until it has a post */}
+<BaseLayout
+  title={`${category.name} Articles | ${siteData.name}`}
+  description={`${category.name} articles by ${siteData.name}. ${category.description}`}
+  pageType="CollectionPage"
+  isIndexed={posts.length > 0}
+  schemaNodes={[createBreadcrumbs(crumbs, Astro.site)]}
+>
+  <PostList
+    title={category.name}
+    description={category.description}
+    posts={posts}
+  />
+</BaseLayout>

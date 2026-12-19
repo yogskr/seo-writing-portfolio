@@ -1,0 +1,48 @@
+---
+import { heroData } from "../../data";
+import Avatar from "./Avatar.astro";
+import CategoryLabel from "./CategoryLabel.astro";
+import PostMeta from "./PostMeta.astro";
+
+const { post, crumbs } = Astro.props;
+const { title, description, category } = post.data;
+const [homeCrumb, blogCrumb, categoryCrumb] = crumbs;
+const LINK_CLASS =
+  "inline-flex min-h-8 items-center underline-offset-4 hover:underline";
+const SEPARATOR_CLASS = "before:mr-2 before:text-muted before:content-['/']";
+---
+
+<header class="tile col-span-full bg-linear-160 from-tile-glow to-tile to-60% md:p-10">
+  <nav aria-label="Breadcrumb">
+    <ol class="flex flex-wrap gap-x-2 text-[0.9rem] text-soft">
+      <li>
+        <a href={homeCrumb.path} class={LINK_CLASS}>
+          {homeCrumb.name}
+        </a>
+      </li>
+      <li class={SEPARATOR_CLASS}>
+        <a href={blogCrumb.path} class={LINK_CLASS}>
+          {blogCrumb.name}
+        </a>
+      </li>
+      <li class={SEPARATOR_CLASS}>
+        <a href={categoryCrumb.path} class={LINK_CLASS}>
+          <CategoryLabel categoryId={category} />
+        </a>
+      </li>
+    </ol>
+  </nav>
+  <h1 class="mt-6 mb-4 max-w-[20ch] text-[2.125rem] leading-[1.05] font-bold tracking-tight text-balance lg:text-6xl">
+    {title}
+  </h1>
+  <p class="max-w-[58ch] text-[1.0625rem] text-soft md:text-[1.1875rem]">
+    {description}
+  </p>
+  <div class="mt-7 flex items-center gap-3">
+    <Avatar class="size-12 rounded-[0.875rem]" />
+    <div>
+      <p class="font-bold">{heroData.author}</p>
+      <PostMeta post={post} hasUpdatedDate />
+    </div>
+  </div>
+</header>

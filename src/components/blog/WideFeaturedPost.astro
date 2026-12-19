@@ -1,0 +1,11 @@
+---
+import FeaturedPostCard from "./FeaturedPostCard.astro";
+
+const { post, headingTag } = Astro.props;
+---
+
+<FeaturedPostCard
+  post={post}
+  headingTag={headingTag}
+  class="col-span-full md:has-[figure]:grid-cols-2 md:has-[figure]:items-center md:has-[figure]:gap-8"
+/>

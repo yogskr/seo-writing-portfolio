@@ -1,0 +1,37 @@
+---
+import { Code } from "astro:components";
+
+import { getPostPath } from "../../lib/blog";
+import CategoryLabel from "./CategoryLabel.astro";
+import PostMeta from "./PostMeta.astro";
+
+const { post, headingTag: Heading = "h3", class: className } = Astro.props;
+const { title, description, category, preview } = post.data;
+---
+
+<article
+  class:list={[
+    "tile group relative grid grid-cols-1 content-start gap-5 transition-[border-color,translate] hover:border-accent motion-safe:hover:-translate-y-0.5",
+    className,
+  ]}
+>
+  {preview && (
+    <figure class="code-figure">
+      <figcaption>{preview.caption}</figcaption>
+      <Code code={preview.code} lang="html" theme="nord" />
+    </figure>
+  )}
+  <div class="flex flex-col gap-3.5">
+    <CategoryLabel categoryId={category} />
+    <Heading class="text-[1.625rem] leading-[1.12] font-bold tracking-tight text-balance lg:text-4xl">
+      <a
+        href={getPostPath(post)}
+        class="group-hover:text-accent after:absolute after:inset-0"
+      >
+        {title}
+      </a>
+    </Heading>
+    <p class="text-soft">{description}</p>
+    <PostMeta post={post} />
+  </div>
+</article>

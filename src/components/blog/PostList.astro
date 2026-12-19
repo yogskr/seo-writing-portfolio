@@ -1,0 +1,29 @@
+---
+import { ContactBanner } from "../contact/ContactBanner";
+import CategoryNav from "./CategoryNav.astro";
+import EmptyPosts from "./EmptyPosts.astro";
+import PostCard from "./PostCard.astro";
+import WideFeaturedPost from "./WideFeaturedPost.astro";
+
+const { title, description, posts } = Astro.props;
+const [featuredPost, ...otherPosts] = posts;
+---
+
+<div class="grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-4">
+  <header class="col-span-full px-1 pt-4 pb-2 md:pt-6">
+    <h1 class="text-[2.5rem] leading-[1.03] font-bold tracking-tight lg:text-6xl">
+      {title}
+    </h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-soft">{description}</p>
+    <CategoryNav />
+  </header>
+  {featuredPost ? (
+    <WideFeaturedPost post={featuredPost} headingTag="h2" />
+  ) : (
+    <EmptyPosts headingTag="h2" />
+  )}
+  {otherPosts.map((post) => (
+    <PostCard post={post} headingTag="h2" class="md:col-span-6 lg:col-span-4" />
+  ))}
+  <ContactBanner />
+</div>

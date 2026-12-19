@@ -1,0 +1,19 @@
+---
+import { heroData } from "../../data";
+
+const { class: className } = Astro.props;
+---
+
+{/* Crops the portrait to the face, which sits right of its centre */}
+<span
+  class:list={["relative block shrink-0 overflow-hidden bg-ink", className]}
+>
+  <img
+    src={heroData.image}
+    alt=""
+    width={heroData.imageWidth}
+    height={heroData.imageHeight}
+    loading="lazy"
+    class="absolute -top-[42%] -left-[92%] h-auto w-[210%] max-w-none"
+  />
+</span>

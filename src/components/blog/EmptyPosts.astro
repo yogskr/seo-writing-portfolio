@@ -1,0 +1,13 @@
+---
+import { blogData } from "../../data";
+import { MoreLink } from "../section-title/SectionTitle";
+
+const { headingTag: Heading = "h3" } = Astro.props;
+const { title, description, link } = blogData.empty;
+---
+
+<section class="tile col-span-full flex flex-col gap-2">
+  <Heading class="text-xl leading-snug font-semibold">{title}</Heading>
+  <p class="max-w-[60ch] text-soft">{description}</p>
+  <MoreLink title={link.title} url={link.url} />
+</section>

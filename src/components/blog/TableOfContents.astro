@@ -1,0 +1,28 @@
+---
+const { headings } = Astro.props;
+---
+
+<details id="table-of-contents" class="tile p-5 md:sticky md:top-23" open>
+  <summary class="min-h-7 cursor-pointer font-semibold">On this page</summary>
+  <ol class="mt-2.5 grid gap-0.5">
+    {headings.map(({ slug, text }) => (
+      <li>
+        <a
+          href={`#${slug}`}
+          class="block rounded-[0.625rem] px-2.5 py-2 text-[0.9rem] leading-snug text-soft hover:text-main aria-[current]:bg-tile-raised aria-[current]:font-medium aria-[current]:text-main"
+        >
+          {text}
+        </a>
+      </li>
+    ))}
+  </ol>
+</details>
+<script is:inline>
+  // Starts closed on small screens, set before the first paint
+  if (window.matchMedia("(width < 48rem)").matches) {
+    document.getElementById("table-of-contents").open = false;
+  }
+</script>
+<script>
+  import "../../scripts/table-of-contents.js";
+</script>

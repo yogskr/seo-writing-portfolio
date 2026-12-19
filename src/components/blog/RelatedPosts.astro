@@ -1,0 +1,16 @@
+---
+import { homeData } from "../../data";
+import { SectionTitle } from "../section-title/SectionTitle";
+import PostCard from "./PostCard.astro";
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <>
+    <SectionTitle title="Related articles" link={homeData.articles.link} />
+    {posts.map((post) => (
+      <PostCard post={post} class="md:col-span-6 lg:col-span-4" />
+    ))}
+  </>
+)}

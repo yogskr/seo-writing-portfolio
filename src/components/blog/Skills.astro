@@ -1,0 +1,34 @@
+---
+import { blogCategories, homeData } from "../../data";
+import { getPostsInCategory } from "../../lib/blog";
+import { CATEGORY_COLOR_CLASSES } from "../../lib/category-colors";
+import { getCategoryPath } from "../../lib/urls";
+import { MoreLink, SectionTitle } from "../section-title/SectionTitle";
+
+// A category without posts gets no link, so nobody lands on an empty page
+const skills = await Promise.all(
+  blogCategories.map(async (category) => {
+    const posts = await getPostsInCategory(category.id);
+
+    return { ...category, hasPosts: posts.length > 0 };
+  }),
+);
+---
+
+<SectionTitle title={homeData.skills.title} />
+{skills.map(({ id, name, description, hasPosts }) => (
+  <section class="tile flex flex-col gap-2.5 md:col-span-6 xl:col-span-3">
+    <span class={CATEGORY_COLOR_CLASSES[id]} aria-hidden="true">
+      <span class="block size-2.5 rounded-[3px] bg-current" />
+    </span>
+    <h3 class="text-[1.3125rem] leading-tight font-semibold">{name}</h3>
+    <p class="text-[0.95rem] text-soft">{description}</p>
+    {hasPosts && (
+      <MoreLink
+        title={`Read ${name} posts`}
+        url={getCategoryPath(id)}
+        className="mt-auto"
+      />
+    )}
+  </section>
+))}

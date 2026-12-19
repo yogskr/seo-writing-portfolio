@@ -1,0 +1,16 @@
+---
+import PostList from "../../components/blog/PostList.astro";
+import { blogData, pageMeta } from "../../data";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getVisiblePosts } from "../../lib/blog";
+
+const posts = await getVisiblePosts();
+---
+
+<BaseLayout {...pageMeta.blog} pageType="CollectionPage">
+  <PostList
+    title={blogData.title}
+    description={blogData.description}
+    posts={posts}
+  />
+</BaseLayout>

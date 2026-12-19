@@ -1,0 +1,68 @@
+---
+import "../prose.css";
+
+import ArticleHeader from "../components/blog/ArticleHeader.astro";
+import AuthorBox from "../components/blog/AuthorBox.astro";
+import RelatedPosts from "../components/blog/RelatedPosts.astro";
+import TableOfContents from "../components/blog/TableOfContents.astro";
+import { ContactBanner } from "../components/contact/ContactBanner";
+import { blogCategories, blogData, siteData } from "../data";
+import { getPostPath } from "../lib/blog";
+import { createBlogPosting, createBreadcrumbs } from "../lib/structured-data";
+import { getCategoryPath, toAbsoluteUrl } from "../lib/urls";
+import BaseLayout from "./BaseLayout.astro";
+
+const TOC_HEADING_DEPTH = 2;
+
+const { post, headings, relatedPosts } = Astro.props;
+const { title, description, category, summary } = post.data;
+const { publishedDate, updatedDate } = post.data;
+const path = getPostPath(post);
+const url = toAbsoluteUrl(path, Astro.site);
+const { name: categoryName } = blogCategories.find(({ id }) => id === category);
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: blogData.title, path: "/blog" },
+  { name: categoryName, path: getCategoryPath(category) },
+  { name: title, path },
+];
+const tocHeadings = headings.filter(({ depth }) => depth === TOC_HEADING_DEPTH);
+const hasToc = tocHeadings.length > 0;
+---
+
+<BaseLayout
+  title={`${title} | ${siteData.name}`}
+  description={description}
+  article={{ publishedDate, updatedDate }}
+  schemaNodes={[
+    createBlogPosting({ post, url, site: Astro.site }),
+    createBreadcrumbs(crumbs, Astro.site),
+  ]}
+>
+  <article
+    class:list={[
+      "grid grid-cols-1 items-start gap-3 md:gap-4",
+      hasToc &&
+        "md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[16.25rem_minmax(0,1fr)]",
+    ]}
+  >
+    <ArticleHeader post={post} crumbs={crumbs} />
+    {hasToc && <TableOfContents headings={tocHeadings} />}
+    <div class="tile md:p-10">
+      {summary && (
+        <section class="mb-8 max-w-[77ch] rounded-[0.875rem] bg-tile-raised px-6 py-5">
+          <h2 class="text-xl font-bold">In short</h2>
+          <p class="mt-2 text-[1.0625rem] leading-[1.75]">{summary}</p>
+        </section>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+  <div class="mt-3 grid grid-cols-1 gap-3 md:mt-4 md:grid-cols-12 md:gap-4">
+    <AuthorBox />
+    <RelatedPosts posts={relatedPosts} />
+    <ContactBanner />
+  </div>
+</BaseLayout>

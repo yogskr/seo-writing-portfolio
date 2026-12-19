@@ -1,0 +1,29 @@
+---
+import { formatDate, getReadingMinutes } from "../../lib/posts";
+
+const { post, hasUpdatedDate = false } = Astro.props;
+const { draft, publishedDate, updatedDate } = post.data;
+---
+
+<p class="text-sm text-muted">
+  {draft && <span class="font-semibold text-highlight">Draft · </span>}
+  {publishedDate && (
+    <>
+      {hasUpdatedDate && "Published "}
+      <time datetime={publishedDate.toISOString()}>
+        {formatDate(publishedDate)}
+      </time>
+      {" · "}
+    </>
+  )}
+  {hasUpdatedDate && updatedDate && (
+    <>
+      {"Updated "}
+      <time datetime={updatedDate.toISOString()}>
+        {formatDate(updatedDate)}
+      </time>
+      {" · "}
+    </>
+  )}
+  {getReadingMinutes(post.body)} min read
+</p>

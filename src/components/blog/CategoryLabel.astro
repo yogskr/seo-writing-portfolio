@@ -1,0 +1,18 @@
+---
+import { blogCategories } from "../../data";
+import { CATEGORY_COLOR_CLASSES } from "../../lib/category-colors";
+
+const { categoryId } = Astro.props;
+
+const { name } = blogCategories.find(({ id }) => id === categoryId);
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-2 font-mono text-[0.8125rem] font-medium",
+    CATEGORY_COLOR_CLASSES[categoryId],
+  ]}
+>
+  <span class="size-2.5 rounded-[3px] bg-current" aria-hidden="true"></span>
+  {name}
+</span>

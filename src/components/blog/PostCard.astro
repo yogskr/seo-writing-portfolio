@@ -1,0 +1,29 @@
+---
+import { getPostPath } from "../../lib/blog";
+import CategoryLabel from "./CategoryLabel.astro";
+import PostMeta from "./PostMeta.astro";
+
+// `headingTag` follows the page outline; `class` sets the grid span
+const { post, headingTag: Heading = "h3", class: className } = Astro.props;
+---
+
+<article
+  class:list={[
+    "tile group relative flex flex-col gap-3 transition-[border-color,translate] hover:border-accent motion-safe:hover:-translate-y-0.5",
+    className,
+  ]}
+>
+  <CategoryLabel categoryId={post.data.category} />
+  <Heading class="text-xl leading-snug font-semibold text-balance">
+    <a
+      href={getPostPath(post)}
+      class="group-hover:text-accent after:absolute after:inset-0"
+    >
+      {post.data.title}
+    </a>
+  </Heading>
+  <p class="text-[0.95rem] text-soft">{post.data.description}</p>
+  <div class="mt-auto pt-2">
+    <PostMeta post={post} />
+  </div>
+</article>

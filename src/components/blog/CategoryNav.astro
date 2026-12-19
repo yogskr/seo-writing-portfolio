@@ -1,0 +1,29 @@
+---
+import { blogCategories } from "../../data";
+import { getCategoryPath, toCleanPath } from "../../lib/urls";
+
+const currentPath = toCleanPath(Astro.url.pathname);
+const links = [
+  { name: "All", path: "/blog" },
+  ...blogCategories.map(({ id, name }) => ({
+    name,
+    path: getCategoryPath(id),
+  })),
+];
+---
+
+<nav aria-label="Categories">
+  <ul class="mt-6 flex flex-wrap gap-2">
+    {links.map(({ name, path }) => (
+      <li>
+        <a
+          href={path}
+          aria-current={path === currentPath ? "page" : undefined}
+          class="flex min-h-11 items-center rounded-xl border border-line bg-tile px-4 font-medium hover:border-accent aria-[current]:border-frost aria-[current]:bg-frost aria-[current]:text-ink"
+        >
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
