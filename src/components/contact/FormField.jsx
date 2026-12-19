@@ -9,13 +9,11 @@ export function FormField({
   onChange,
 }) {
   const Control = multiline ? "textarea" : "input";
+  const errorId = `${name}-error`;
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6 w-full border-2 border-solid border-pollar-night-nord3 p-2 md:p-4 rounded-lg">
-      <label
-        htmlFor={name}
-        className="bg-aurora-nord13 px-2 py-1 md:px-4 md:py-2 font-semibold font-jetbrains-mono rounded-md md:text-lg"
-      >
+    <div className="flex w-full flex-col gap-2">
+      <label htmlFor={name} className="font-semibold">
         {label}
       </label>
       <Control
@@ -24,11 +22,13 @@ export function FormField({
         name={name}
         value={value}
         onChange={onChange}
-        className={`text-sm md:text-base font-jetbrains-mono focus:outline-none focus:bg-frost-nord8/35 rounded-md p-2 md:p-4 ${error ? "bg-aurora-nord11/20" : "bg-snow-storm-nord4/50"}`}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className={`min-h-12 rounded-xl border bg-tile-raised px-4 py-3 placeholder:text-muted ${error ? "border-danger" : "border-line"}`}
         placeholder={placeholder}
       />
       {error && (
-        <span className="p-1 md:p-2 text-sm md:text-base text-aurora-nord11 font-cascadia-code">
+        <span id={errorId} className="text-sm text-danger">
           {error}
         </span>
       )}

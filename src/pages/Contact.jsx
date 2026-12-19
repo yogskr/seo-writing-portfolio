@@ -20,39 +20,36 @@ export function Contact() {
   }, []);
 
   return (
-    <div className="lg:px-72 lg:py-16 lg:col-span-10 lg:row-span-10">
+    <div className="flex flex-col gap-3 md:gap-4">
       <PageHeader
         title={contactData.header.title}
         description={contactData.header.description}
       />
 
-      <div className="grid grid-cols-12 auto-rows-auto gap-y-4 gap-x-3 md:gap-8 p-4 md:p-8 md:pt-4">
-        {/* Contact Info*/}
-        <ContactInfo contactData={contactData} />
-
-        {/* Contact Form*/}
-        <div className="col-span-12 border-2 border-solid border-pollar-night-nord3 p-4 md:p-8 rounded-lg flex flex-col gap-4 md:gap-6 shadow-small">
-          <h3 className="text-sm md:text-base lowercase font-cascadia-code text-pollar-night-nord0">
+      <div className="grid gap-3 md:grid-cols-3 md:gap-4">
+        {/* Contact Form */}
+        <section className="tile md:col-span-2">
+          <h2 className="mb-5 text-2xl font-bold tracking-tight">
             {contactData.formFields.title}
-          </h3>
+          </h2>
           <ContactForm emailjsConfig={emailjsConfig} />
-        </div>
+        </section>
 
-        {/* Availability */}
-        <div className="col-span-12 flex flex-col p-4 gap-4 md:gap-6 border-2 border-solid border-pollar-night-nord3 rounded-lg shadow-small bg-frost-nord8">
-          <h3 className="lowercase text-sm md:text-base font-cascadia-code">
-            {contactData.availability.title}
-          </h3>
-          <ul className="lowercase flex flex-wrap gap-2 md:gap-6">
-            {contactData.availability.description.map((job) => (
-              <li
-                key={job.id}
-                className="border-2 border-solid border-pollar-night-nord0 font-jetbrains-mono px-2 py-1 md:px-4 md:py-2 rounded-md md:text-lg"
-              >
-                {job.name}
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-col gap-3 md:gap-4">
+          {/* Contact Info */}
+          <ContactInfo contactData={contactData} />
+
+          {/* Availability */}
+          <section className="tile">
+            <h2 className="eyebrow">{contactData.availability.title}</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {contactData.availability.description.map((job) => (
+                <li key={job.id} className="chip">
+                  {job.name}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </div>

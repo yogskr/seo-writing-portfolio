@@ -1,31 +1,36 @@
 import { workData } from "../../data";
+import { Icon } from "../icon/Icon";
 
-export function ArticleCards({ articles }) {
+/** Decorative: always shown beside the company name. */
+export function CompanyLogo({ company, className = "size-12 p-1.5" }) {
+  const { logo, logoWidth, logoHeight } = workData.companies[company];
+
   return (
-    <section className="flex flex-col gap-4 md:gap-6">
-      {articles.map((article) => (
-        <div
-          key={article.id}
-          className="flex flex-col gap-3 md:gap-5 border-2 border-solid border-pollar-night-nord3 p-4 md:px-8 md:py-6 rounded-lg shadow-small bg-snow-storm-nord5 w-full"
-        >
-          <h3 className="bg-aurora-nord14 rounded-lg px-2 py-1 md:px-3 md:py-2 font-semibold font-cascadia-code text-pollar-night-nord0 md:text-xl">
-            {article.title}
-          </h3>
-          <p className="px-0.5 font-jetbrains-mono md:text-lg md:leading-relaxed">
-            {article.description}
-          </p>
-          <hr className="border-dashed" />
-          <a
-            href={article.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="lowercase self-end flex items-center gap-1.5 md:gap-3 border border-solid border-pollar-night-nord3 bg-aurora-nord13 px-2 py-1 md:px-3 md:py-2 rounded-md md:text-lg text-pollar-night-nord1 font-semibold font-cascadia-code"
-          >
-            {workData.readMore.title}
-            <i className={workData.readMore.icon}></i>
-          </a>
-        </div>
-      ))}
-    </section>
+    <span
+      className={`grid shrink-0 place-items-center rounded-xl bg-snow ${className}`}
+    >
+      <img src={logo} alt="" width={logoWidth} height={logoHeight} />
+    </span>
+  );
+}
+
+export function ArticleCard({ company, label, title, description, url }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="tile group flex flex-col gap-3 transition-[border-color,translate] hover:border-accent motion-safe:hover:-translate-y-0.5"
+    >
+      <span className="flex items-center justify-between">
+        <CompanyLogo company={company} />
+        <span className="grid size-10 place-items-center rounded-xl bg-tile-raised transition-colors group-hover:bg-frost group-hover:text-ink">
+          <Icon name="arrow" />
+        </span>
+      </span>
+      <span className="eyebrow">{label}</span>
+      <h3 className="text-xl leading-snug font-semibold">{title}</h3>
+      <p className="text-[0.95rem] text-soft">{description}</p>
+    </a>
   );
 }

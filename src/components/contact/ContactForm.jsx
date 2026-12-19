@@ -1,6 +1,7 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { contactData } from "../../data";
+import { Icon } from "../icon/Icon";
 import { FormField } from "./FormField";
 
 const formFields = [
@@ -107,10 +108,7 @@ export function ContactForm({ emailjsConfig }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex flex-col items-start gap-4 md:gap-6"
-    >
+    <form onSubmit={handleSubmit} className="flex flex-col items-start gap-5">
       {formFields.map(({ name, type, multiline }) => (
         <FormField
           key={name}
@@ -128,18 +126,16 @@ export function ContactForm({ emailjsConfig }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="lowercase border-2 border-solid border-pollar-night-nord3 px-2 py-1 md:px-4 md:py-2 rounded-md bg-aurora-nord14 font-cascadia-code text-pollar-night-nord0 font-semibold flex items-center gap-2 md:gap-3 self-end md:text-lg"
+        className="button bg-frost text-ink hover:brightness-108 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <p className="submit-text">
-          {isSubmitting ? "Sending..." : "Send Message"}
-        </p>
-        <i className={contactData.sendButton.icon}></i>
+        <Icon name="send" />
+        {isSubmitting ? "Sending..." : "Send Message"}
       </button>
 
       {submitStatus === "success" && (
         <div
           role="status"
-          className="w-full p-2 md:p-4 rounded-md border-2 border-solid border-aurora-nord14 bg-aurora-nord14/30 text-pollar-night-nord0 font-jetbrains-mono md:text-lg"
+          className="w-full rounded-xl border border-positive bg-positive-tint p-4"
         >
           {contactData.sendButton.successMessage}
         </div>
@@ -148,7 +144,7 @@ export function ContactForm({ emailjsConfig }) {
       {submitStatus === "error" && (
         <div
           role="alert"
-          className="w-full p-2 md:p-4 rounded-md border-2 border-solid border-aurora-nord11 bg-aurora-nord11/20 text-pollar-night-nord0 font-jetbrains-mono md:text-lg"
+          className="w-full rounded-xl border border-danger p-4 text-danger"
         >
           {contactData.sendButton.errorMessage}
         </div>

@@ -5,10 +5,11 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
-import { NavBar } from "./components/navigation/NavBar";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
+
+import { BottomNav } from "./components/navigation/BottomNav";
+import { TopBar } from "./components/navigation/TopBar";
 import { Home } from "./pages/Home";
-import { NavBarDesktop } from "./components/navigation/NavBarDesktop";
 import { pageMeta } from "./data";
 
 // Home loads with the main bundle; the other pages load as separate chunks.
@@ -22,9 +23,6 @@ const pageLoaders = {
 const Work = lazy(pageLoaders.work);
 const Resume = lazy(pageLoaders.resume);
 const Contact = lazy(pageLoaders.contact);
-
-// Pages that show the mobile navigation bar and use the fixed desktop nav
-const subPagePaths = ["/work", "/resume", "/contact"];
 
 // Route configuration
 const routes = [
@@ -58,7 +56,7 @@ const pageTransition = {
 
 const MotionDiv = motion.div;
 
-function MainContent({ className }) {
+function MainContent() {
   const location = useLocation();
 
   useEffect(() => {
@@ -72,7 +70,7 @@ function MainContent({ className }) {
   }, [location.pathname]);
 
   return (
-    <div className={className}>
+    <main id="main">
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           {routes.map((route) => (
@@ -87,7 +85,6 @@ function MainContent({ className }) {
                   exit="out"
                   variants={pageVariants}
                   transition={pageTransition}
-                  className="grid lg:h-svh lg:grid-cols-10 lg:grid-rows-10"
                 >
                   <Suspense fallback={null}>{route.element}</Suspense>
                 </MotionDiv>
@@ -96,15 +93,12 @@ function MainContent({ className }) {
           ))}
         </Routes>
       </AnimatePresence>
-    </div>
+    </main>
   );
 }
 
 function AppContent() {
   const location = useLocation();
-  const isSubPage = subPagePaths.includes(location.pathname);
-  const showNavBar = isSubPage;
-  const isDesktopNavFixed = isSubPage;
 
   // Update the existing meta description in index.html for the current route
   // (rendering a new <meta> would add a second tag instead of replacing it)
@@ -116,12 +110,16 @@ function AppContent() {
   }, [location.pathname]);
 
   return (
-    <div className={`bg-snow-storm-nord6 min-h-svh ${isDesktopNavFixed ? "lg:pt-20" : ""}`}>
-      <NavBarDesktop fixed={isDesktopNavFixed} />
+    <div className="mx-auto min-h-svh max-w-7xl px-3 pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 md:pt-5 md:pb-10">
+      <a
+        href="#main"
+        className="button sr-only bg-frost text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      >
+        Skip to content
+      </a>
+      <TopBar />
       <MainContent />
-      {showNavBar && (
-        <NavBar showNavBar={showNavBar} currentPath={location.pathname} />
-      )}
+      <BottomNav />
     </div>
   );
 }
@@ -146,8 +144,10 @@ export default function App() {
   }, []);
 
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <AppContent />
+      </Router>
+    </MotionConfig>
   );
 }

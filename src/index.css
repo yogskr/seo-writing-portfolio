@@ -1,52 +1,139 @@
-/* JetBrains Mono */
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
-
-/* Cascadia Code */
-@import url("https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap");
+/* Space Grotesk and JetBrains Mono */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 
-@media (min-width: 1024px) {
-  html {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
+/* Dark theme (default), reference: https://www.nordtheme.com/docs/colors-and-palettes */
+:root {
+  color-scheme: dark;
 
-  html::-webkit-scrollbar {
-    display: none;
-  }
+  --theme-page: #242933;
+  --theme-tile: #2e3440;
+  --theme-tile-raised: #3b4252;
+  --theme-tile-glow: #3b4252;
+  --theme-line: #434c5e;
+  --theme-main: #eceff4;
+  --theme-soft: #c4cbd8;
+  --theme-muted: #abb5c6;
+  --theme-accent: #88c0d0;
+  --theme-positive: #a3be8c;
+  --theme-positive-tint: #a3be8c1f;
+  --theme-highlight: #ebcb8b;
+  --theme-danger: #f0a3aa;
+  --theme-focus: #ebcb8b;
+  --theme-tile-shadow: none;
+}
+
+/* Light theme: accents are darker than Nord's so text stays readable */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --theme-page: #e5e9f0;
+  --theme-tile: #fbfcfd;
+  --theme-tile-raised: #eceff4;
+  --theme-tile-glow: #d3e6ec;
+  --theme-line: #cbd3e0;
+  --theme-main: #2e3440;
+  --theme-soft: #434c5e;
+  --theme-muted: #56617a;
+  --theme-accent: #33678a;
+  --theme-positive: #426029;
+  --theme-positive-tint: #a3be8c40;
+  --theme-highlight: #86600f;
+  --theme-danger: #9c2f3a;
+  --theme-focus: #33678a;
+  --theme-tile-shadow: 0 1px 2px #2e34400f, 0 6px 18px #2e34400d;
 }
 
 @theme {
   /* font family */
-  --font-jetbrains-mono: "JetBrains Mono", serif;
-  --font-cascadia-code: "Cascadia Code", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-  /* color palettes */
-  /* reference: https://www.nordtheme.com/docs/colors-and-palettes */
-  /* dark colors */
-  --color-pollar-night-nord0: #2e3440;
-  --color-pollar-night-nord1: #3b4252;
-  --color-pollar-night-nord2: #434c5e;
-  --color-pollar-night-nord3: #4c566a;
+  /* colors shared by both themes */
+  --color-ink: #2e3440;
+  --color-snow: #eceff4;
+  --color-frost: #88c0d0;
+}
 
-  /* light colors */
-  --color-snow-storm-nord4: #d8dee9;
-  --color-snow-storm-nord5: #e5e9f0;
-  --color-snow-storm-nord6: #eceff4;
+@theme inline {
+  --color-page: var(--theme-page);
+  --color-tile: var(--theme-tile);
+  --color-tile-raised: var(--theme-tile-raised);
+  --color-tile-glow: var(--theme-tile-glow);
+  --color-line: var(--theme-line);
+  --color-main: var(--theme-main);
+  --color-soft: var(--theme-soft);
+  --color-muted: var(--theme-muted);
+  --color-accent: var(--theme-accent);
+  --color-positive: var(--theme-positive);
+  --color-positive-tint: var(--theme-positive-tint);
+  --color-highlight: var(--theme-highlight);
+  --color-danger: var(--theme-danger);
+  --color-focus: var(--theme-focus);
+}
 
-  /* accent colors */
-  --color-frost-nord7: #8fbcbb;
-  --color-frost-nord8: #88c0d0;
-  --color-frost-nord9: #81a1c1;
-  --color-frost-nord10: #5e81ac;
+@layer base {
+  body {
+    background: var(--theme-page);
+    color: var(--theme-main);
+  }
 
-  --color-aurora-nord11: #bf616a;
-  --color-aurora-nord12: #d08770;
-  --color-aurora-nord13: #ebcb8b;
-  --color-aurora-nord14: #a3be8c;
-  --color-aurora-nord15: #b48ead;
+  button {
+    cursor: pointer;
+  }
 
-  --shadow-small: 4px 4px 0 #4c566a;
-  --shadow-medium: 6px 6px 0 #4c566a;
+  :focus-visible {
+    outline: 3px solid var(--theme-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* Bento box */
+@utility tile {
+  border: 1px solid var(--theme-line);
+  border-radius: 1.25rem;
+  background-color: var(--theme-tile);
+  box-shadow: var(--theme-tile-shadow);
+  padding: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding: 1.625rem;
+  }
+}
+
+/* Small uppercase caption above tile content */
+@utility eyebrow {
+  color: var(--theme-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  border-radius: 0.875rem;
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    filter 0.2s;
+}
+
+@utility chip {
+  border: 1px solid var(--theme-line);
+  border-radius: 0.625rem;
+  background-color: var(--theme-tile-raised);
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }

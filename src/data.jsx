@@ -1,60 +1,81 @@
 // Hero data
 export const heroData = {
-  title: "hello, it's me!",
+  status: "Open to work",
+  greeting: "Hello, I'm Yoga.",
+  specialty: "SEO specialist",
+  goal: "for organic growth.",
+  desc: "I write and optimize content on ERP, AI, Web3, SaaS and web development, so complex tech gets found and understood.",
   author: "Blasius Yoga Puspa Krisanta",
-  desc: "I'm a",
+  role: "SEO & Digital Marketing Specialist · Doodex",
   image: "yoga-krisanta-nord.webp",
   imageWidth: 670,
   imageHeight: 738,
+  contact: {
+    title: "Work with me",
+    url: "/contact",
+  },
   downloadResume: {
-    title: "Download Resume",
+    title: "Resume",
     link: "https://drive.google.com/file/d/1F4hqgSGBV9IjzXLu5PNvXi478bKhG0kQ/view",
-    icon: "fa-solid fa-download",
   },
 };
 
 // Navigation Bar data
 export const navData = {
   links: [
-    { id: "home", name: "Home", url: "/", icon: "fa-solid fa-cube nav-icon" },
+    { id: "home", name: "Home", url: "/", icon: "home" },
     {
       id: "work",
       name: "Work",
       url: "/work",
-      icon: "fa-solid fa-box-archive nav-icon",
+      icon: "archive",
     },
     {
       id: "resume",
       name: "Resume",
       url: "/resume",
-      icon: "fa-solid fa-briefcase nav-icon",
+      icon: "briefcase",
     },
     {
       id: "contact",
       name: "Contact",
       url: "/contact",
-      icon: "fa-solid fa-paper-plane nav-icon",
+      icon: "send",
     },
   ],
 
-  navTitle: "seo specialist portfolio",
+  brand: "yoga.krisanta",
+  navTitle: "seo specialist",
 };
 
 // Home page data
 export const homeData = {
-  tagline: {
-    title: "specialty",
-    desc: "SEO specialist for organic growth",
-    detail:
-      "Technology moves fast, and good explanations matter. I specialized in SEO optimization that cover ERP, AI, web development, and digital marketing.",
-  },
-  niches: {
-    title: "niche",
-    list: ["ERP", "AI", "Web3", "SaaS", "Web Dev"],
-  },
   experience: {
-    title: "experience",
-    desc: ["4+", "years"],
+    title: "Experience",
+    value: "4+ yrs",
+  },
+  publishers: {
+    title: "Publishers",
+  },
+  specialty: {
+    title: "Specialty",
+    desc: "Technology moves fast. Good explanations matter.",
+    niches: ["ERP", "AI", "Web3", "SaaS", "Web Dev"],
+  },
+  work: {
+    title: "Selected work",
+    link: { title: "See all", url: "/work" },
+  },
+  resume: {
+    title: "Experience & tools",
+    rolesTitle: "Recent roles",
+    // Ids from resumeData.work.jobs, in display order
+    roleIds: [7, 6, 2, 3],
+    link: { title: "Full resume", url: "/resume" },
+  },
+  contact: {
+    title: "Let's make your content rank.",
+    link: { title: "Get in touch", url: "/contact" },
   },
 };
 
@@ -86,10 +107,6 @@ export const workData = {
       logoWidth: 320,
       logoHeight: 240,
     },
-  },
-  readMore: {
-    title: "Read More",
-    icon: "fa-solid fa-square-arrow-up-right",
   },
 };
 
@@ -167,6 +184,31 @@ export const wordpressArticles = [
   },
 ];
 
+// Articles shown on the Home page, with shorter copy than on the Work page
+export const featuredArticles = [
+  {
+    company: "hostinger",
+    label: "Hostinger · Tutorial",
+    title: "Shared vs Managed WordPress Hosting",
+    description: "Differences, benefits and drawbacks to help readers choose.",
+    url: hostingerArticles[0].url,
+  },
+  {
+    company: "bitdegree",
+    label: "BitDegree · Review",
+    title: "14 Best Crypto Telegram Groups in 2026",
+    description: "Signals, insights, pros and risks of top crypto communities.",
+    url: bitdegreeArticles[0].url,
+  },
+  {
+    company: "wordpress",
+    label: "WordPress.org · Docs",
+    title: "Post Template block",
+    description: "Custom post layouts with the block editor, explained.",
+    url: wordpressArticles[1].url,
+  },
+];
+
 // Resume data
 export const resumeData = {
   header: {
@@ -188,7 +230,7 @@ export const resumeData = {
       {
         id: 7,
         company: "Doodex - Odoo Official Partner",
-        role: "SEO Specialist",
+        role: "SEO & Digital Marketing Specialist",
         duration: "July 2026 - Now",
         description: [
           "Worked closely with the marketing team to develop SEO strategies for the company's online presence",
@@ -238,7 +280,7 @@ export const resumeData = {
         id: 3,
         company: "WordPress",
         role: "Documentation Contributor",
-        duration: "Sept 2022 - Aug 2023",
+        duration: "Sept 2022 - Oct 2023",
         description: [
           "Contributed to official WordPress documentation by creating and updating technical content for new features, blocks, and settings",
           "Translated technical concepts into user-friendly documentation to improve usability and accessibility",
@@ -276,32 +318,26 @@ export const resumeData = {
       {
         id: 1,
         tech: "WordPress",
-        icon: "fa-brands fa-wordpress",
       },
       {
         id: 2,
         tech: "Elementor",
-        icon: "fa-brands fa-elementor",
       },
       {
         id: 3,
         tech: "Surfer",
-        icon: "fa-brands fa-sistrix",
       },
       {
         id: 4,
         tech: "Yoast",
-        icon: "fa-brands fa-yoast",
       },
       {
         id: 5,
         tech: "GSC",
-        icon: "fa-brands fa-google",
       },
       {
         id: 6,
         tech: "HTML • CSS • JS",
-        icon: "fa-solid fa-code",
       },
     ],
   },
@@ -347,17 +383,17 @@ export const contactData = {
       {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/yogakrisanta/",
-        icon: "fa-brands fa-linkedin",
+        icon: "linkedin",
       },
       {
-        name: "Twitter",
+        name: "Threads",
         url: "https://www.threads.net/yogskr",
-        icon: "fa-brands fa-square-threads",
+        icon: "threads",
       },
       {
         name: "GitHub",
         url: "https://www.github.com/yogskr",
-        icon: "fa-brands fa-github",
+        icon: "github",
       },
     ],
   },
@@ -366,7 +402,6 @@ export const contactData = {
       "Thank you! Your message has been sent successfully. I'll get back to you soon.",
     errorMessage:
       "Sorry, there was an error sending your message. Please try again or contact me directly.",
-    icon: "fa-solid fa-arrow-right",
   },
   availability: {
     title: "Availability",
@@ -390,7 +425,7 @@ export const pageMeta = {
   },
   "/resume": {
     description:
-      "Resume of Blasius Yoga Puspa Krisanta: SEO specialist at Doodex, an Odoo Official Partner, and former news writer and editor at BitDegree.",
+      "Resume of Blasius Yoga Puspa Krisanta: SEO & Digital Marketing Specialist at Doodex, an Odoo Official Partner, and former news writer and editor at BitDegree.",
   },
   "/contact": {
     description:

@@ -1,38 +1,26 @@
+import { SocialLinks } from "./SocialLinks";
+
 export function ContactInfo({ contactData }) {
+  const [emailTitle, socialTitle] = contactData.directContact.title;
+
   return (
     <>
       {/* email */}
-      <div className="col-span-8 flex flex-col gap-4 border-2 border-solid border-pollar-night-nord3 rounded-lg p-4 md:p-8 h-full shadow-small bg-aurora-nord12 text-pollar-night-nord0">
-        <h3 className="lowercase text-sm md:text-base font-cascadia-code">
-          {contactData.directContact.title[0]}
-        </h3>
+      <section className="tile">
+        <h2 className="eyebrow">{emailTitle}</h2>
         <a
           href={`mailto:${contactData.directContact.email}`}
-          className="font-semibold font-jetbrains-mono tracking-tighter md:tracking-normal md:text-lg"
+          className="mt-2 inline-flex min-h-11 items-center text-lg font-semibold break-all text-accent underline-offset-4 hover:underline"
         >
           {contactData.directContact.email}
         </a>
-      </div>
+      </section>
 
       {/* social media */}
-      <div className="col-span-4 flex flex-col gap-4 border-2 border-solid border-pollar-night-nord3 rounded-lg p-4 md:p-8 h-full shadow-small bg-aurora-nord14 text-pollar-night-nord0">
-        <h3 className="lowercase text-sm md:text-base font-cascadia-code">
-          {contactData.directContact.title[1]}
-        </h3>
-        <div className="flex items-center justify-between lg:justify-start lg:gap-10">
-          {contactData.directContact.socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={link.name}
-            >
-              <i className={`text-2xl md:text-3xl ${link.icon}`}></i>
-            </a>
-          ))}
-        </div>
-      </div>
+      <section className="tile">
+        <h2 className="eyebrow mb-3">{socialTitle}</h2>
+        <SocialLinks linkClassName="bg-tile-raised hover:bg-frost hover:text-ink" />
+      </section>
     </>
   );
 }
