@@ -1,6 +1,13 @@
 import { heroData } from "../../data";
 import { Icon } from "../icon/Icon";
 
+const PORTRAIT_SRCSET = [
+  `${heroData.imageSmall} ${heroData.imageSmallWidth}w`,
+  `${heroData.image} ${heroData.imageWidth}w`,
+].join(", ");
+// Full width minus the page padding on mobile, part of the grid from 48rem
+const PORTRAIT_SIZES = "(width >= 48rem) 540px, calc(100vw - 1.5rem)";
+
 export function Hero() {
   return (
     <section className="tile col-span-2 flex flex-col justify-between gap-5 bg-linear-160 from-tile-glow to-tile to-60% md:col-span-7 md:min-h-125">
@@ -45,6 +52,8 @@ export function Portrait() {
     <figure className="portrait relative col-span-2 aspect-square overflow-hidden rounded-[1.25rem] border border-line bg-ink md:col-span-5 md:aspect-auto">
       <img
         src={heroData.image}
+        srcSet={PORTRAIT_SRCSET}
+        sizes={PORTRAIT_SIZES}
         alt={`Portrait of ${heroData.author}`}
         width={heroData.imageWidth}
         height={heroData.imageHeight}
