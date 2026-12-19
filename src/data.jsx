@@ -1,10 +1,9 @@
 // Hero data
 export const heroData = {
   status: "Open to work",
-  greeting: "Hello, I'm Yoga.",
-  specialty: "SEO specialist",
-  goal: "for organic growth.",
-  desc: "I write and optimize content on ERP, AI, Web3, SaaS and web development, so complex tech gets found and understood.",
+  promise: "I help brands get found in",
+  promiseHighlight: "organic search and AI answers.",
+  desc: "SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development.",
   author: "Blasius Yoga Puspa Krisanta",
   role: "SEO & Digital Marketing Specialist · Doodex",
   image: "yoga-krisanta-nord.webp",
@@ -52,7 +51,7 @@ export const navData = {
 export const homeData = {
   experience: {
     title: "Experience",
-    value: "4+ yrs",
+    value: "5+ yrs",
   },
   publishers: {
     title: "Publishers",
@@ -60,7 +59,7 @@ export const homeData = {
   specialty: {
     title: "Specialty",
     desc: "Technology moves fast. Good explanations matter.",
-    niches: ["ERP", "AI", "Web3", "SaaS", "Web Dev"],
+    niches: ["ERP", "AI", "Web3", "Cybersecurity", "Web Hosting", "Web Dev"],
   },
   work: {
     title: "Selected work",
@@ -70,7 +69,7 @@ export const homeData = {
     title: "Experience & tools",
     rolesTitle: "Recent roles",
     // Ids from resumeData.work.jobs, in display order
-    roleIds: [7, 6, 2, 3],
+    roleIds: [7, 6, 3, 2],
     link: { title: "Full resume", url: "/resume" },
   },
   contact: {
@@ -209,135 +208,227 @@ export const featuredArticles = [
   },
 ];
 
-// Resume data
+// Resume data, kept in line with the CV (the About text is more personal)
 export const resumeData = {
   header: {
     title: "Resume",
-    description: "experience ▪ skills ▪ tech",
+    description: "experience ▪ skills ▪ education",
   },
   about: {
     title: "About",
     description:
-      "SEO content specialist focused on organic traffic growth and increased search visibility",
+      "Technology moves fast, and good explanations matter. I'm part writer, part editor, part search nerd, with 5+ years of making complicated tech easy to find and easy to read, across web hosting, Web3, AI, and ERP. I start with what people are searching for, write something worth their time, then refine it with on-page SEO and generative engine optimization (GEO).",
   },
   experience: {
     title: "experience",
-    description: "4+ years",
+    description: "5+ years",
   },
   work: {
     title: "Work Experience",
     jobs: [
       {
         id: 7,
-        company: "Doodex - Odoo Official Partner",
+        company: "Doodex (Odoo Official Partner)",
         role: "SEO & Digital Marketing Specialist",
-        duration: "July 2026 - Now",
+        location: "Yogyakarta, Indonesia (On-site)",
+        duration: "July 2026 – Present",
         description: [
-          "Worked closely with the marketing team to develop SEO strategies for the company's online presence",
-          "Conducted keyword research and competitor analysis to identify opportunities for growth",
-          "Created landing pages for the company's modules",
-          "Managed the company's module product descriptions on Odoo Apps Store",
-        ],
-      },
-      {
-        id: 6,
-        company: "BitDegree",
-        role: "News Writer and Editor",
-        duration: "Nov 2024 - Feb 2026",
-        description: [
-          "Produced 16 SEO-optimized news articles per day about cryptocurrencies, crypto exchanges, cybersecurity, and AI",
-          "Created announcements to help attract more users to participate in the company's campaigns",
-          "Used Google Search Console to research trends and monitor traffic growth per article",
-          "Edited and optimized articles for SEO structure, clarity, and readability before publication",
-          "Leveraged ChatGPT and Perplexity to help research the latest breaking news",
-        ],
-      },
-      {
-        id: 5,
-        company: "BitDegree",
-        role: "SEO Content Writer",
-        duration: "May 2024 - Nov 2024",
-        description: [
-          "Created SEO-optimized articles, including tutorials and reviews about cryptocurrencies, crypto exchanges, and money transfer platforms",
-          "Implemented on-page SEO best practices, including keyword placement, heading structure, and internal linking",
-          "Produced evergreen content aligned with audience needs and search intent",
-          "Supported organic search visibility through consistent content production",
+          "Grew the company website's organic traffic and AI search citations through on-page optimization, keyword research, and SEO/GEO-optimized content",
+          "Developed SEO strategies with the marketing team, using keyword research and competitor analysis to identify growth opportunities",
+          "Planned and produced B2B content on Enterprise Resource Planning (ERP) and Odoo solutions, including client case studies",
+          "Created module landing pages and managed product descriptions on the Odoo Apps Store",
+          "Generated leads through personalized email outreach using Odoo CRM and Hunter.io",
+          "Used Odoo CRM, Projects, Knowledge, Documents, and Timesheets for project management",
         ],
       },
       {
         id: 4,
         company: "Self-Employed",
-        role: "Freelance SEO Content Writer",
-        duration: "Aug 2023 - Now",
+        role: "SEO Content Writer (Freelance)",
+        location: "Remote",
+        duration: "Aug 2023 – Present",
         description: [
-          "Created SEO-optimized articles and blog content for various clients and industries",
+          "Created SEO-optimized articles and blog content for clients across multiple industries",
           "Applied keyword research and SEO best practices to improve content performance",
-          "Adapted writing style to match client brand voice and target audience",
-          "Used ChatGPT, Gemini, and Perplexity to help research keywords",
+          "Adapted writing style to each client's brand voice and target audience",
+          "Used ChatGPT, Gemini, and Perplexity to speed up keyword and topic research",
+        ],
+      },
+      {
+        id: 6,
+        company: "BitDegree",
+        role: "News Writer & Editor",
+        location: "Remote",
+        duration: "Nov 2024 – Feb 2026",
+        description: [
+          "Produced 16 SEO-optimized news articles per day on cryptocurrency, crypto exchanges, Web3, cybersecurity, and AI, aligned with keyword trends and search intent",
+          "Used Google Search Console to identify trending topics and monitor organic traffic per article",
+          "Edited and optimized articles for SEO structure, clarity, and readability before publishing via CMS",
+          "Wrote campaign announcements that encouraged users to join company campaigns",
+          "Used ChatGPT and Perplexity to accelerate breaking-news research",
+        ],
+      },
+      {
+        id: 5,
+        company: "BitDegree",
+        role: "SEO Content Writer",
+        location: "Remote",
+        duration: "May 2024 – Nov 2024",
+        description: [
+          "Created SEO-optimized tutorials and reviews on cryptocurrencies, crypto exchanges, and money transfer platforms based on keyword research and content strategy",
+          "Implemented on-page SEO, including keyword placement, heading structure, and internal linking",
+          "Produced evergreen content aligned with audience needs and search intent",
         ],
       },
       {
         id: 3,
-        company: "WordPress",
+        company: "WordPress.org (Five for the Future)",
         role: "Documentation Contributor",
-        duration: "Sept 2022 - Oct 2023",
+        location: "Remote",
+        duration: "Sept 2022 – Oct 2023",
         description: [
-          "Contributed to official WordPress documentation by creating and updating technical content for new features, blocks, and settings",
-          "Translated technical concepts into user-friendly documentation to improve usability and accessibility",
-          "Collaborated with global open-source contributors to support documentation quality and consistency",
+          "Created and updated official WordPress documentation for new features, blocks (Comments Title, Post Template, Pocket Casts Embed), and settings",
+          "Translated technical features into clear, user-friendly documentation and kept it current with the latest WordPress releases",
+          "Collaborated with global open-source contributors to maintain documentation quality and consistency",
         ],
       },
       {
         id: 2,
-        company: "Hostinger",
+        company: "Hostinger International",
         role: "SEO Content Writer",
-        duration: "Aug 2021 - Aug 2023",
+        location: "Remote",
+        duration: "Aug 2021 – Aug 2023",
         description: [
-          "Produced SEO-optimized tutorials and blog content focused on web hosting, website development, and digital marketing",
+          "Wrote SEO-optimized tutorials and blogs on web hosting, web development, and digital marketing",
           "Conducted keyword research and applied SEO best practices to improve search visibility",
-          "Optimized content using Surfer SEO to align with SEO performance standards",
-          "Collaborated with the editorial team to maintain content quality and workflow",
+          "Optimized content with Surfer SEO to meet SEO performance standards",
+          "Collaborated with editorial and SEO teams to maintain content quality and workflow",
+          "Used ChatGPT and Jasper AI to support research, editing, and optimization",
         ],
       },
       {
         id: 1,
         company: "Saung Writer",
-        role: "Part-Time SEO Content Writer",
-        duration: "June - Aug 2021",
+        role: "English and Indonesian SEO Content Writer",
+        location: "Yogyakarta, Indonesia (Remote, Part-time)",
+        duration: "June 2021 – Aug 2021",
         description: [
-          "Produced SEO-friendly content across business, technology, and digital marketing topics",
-          "Optimized content using Yoast SEO",
-          "Published and managed articles using WordPress CMS",
+          "Produced SEO-friendly content on business, technology, and digital marketing topics",
+          "Optimized content with Yoast SEO and published articles in WordPress CMS",
+        ],
+      },
+      {
+        id: 8,
+        company: "Alene and Teams",
+        role: "Content Writer",
+        location: "Yogyakarta, Indonesia",
+        duration: "June 2016 – June 2017",
+        description: [
+          "Wrote English and Indonesian articles for clients on travel, fashion, technology, and entertainment",
+          "Coordinated with editors throughout the content production process",
         ],
       },
     ],
   },
+  // Main tools, shown on the Home page
   techStack: {
     title: "Tech Stack",
     list: [
+      { id: 1, tech: "WordPress" },
+      { id: 2, tech: "Search Console" },
+      { id: 3, tech: "Google Analytics" },
+      { id: 4, tech: "Surfer SEO" },
+      { id: 5, tech: "Ahrefs" },
+      { id: 6, tech: "Semrush" },
+      { id: 7, tech: "Claude" },
+      { id: 8, tech: "ChatGPT" },
+    ],
+  },
+  skills: {
+    title: "Skills",
+    groups: [
       {
-        id: 1,
-        tech: "WordPress",
+        title: "SEO",
+        list: [
+          "Search Engine Optimization (SEO)",
+          "Generative Engine Optimization (GEO)",
+          "Keyword Research",
+          "Competitor Analysis",
+          "On-Page SEO",
+          "Search Intent Analysis",
+          "Internal Linking",
+          "Content Optimization",
+        ],
       },
       {
-        id: 2,
-        tech: "Elementor",
+        title: "Content & Marketing",
+        list: [
+          "SEO Content Writing",
+          "Content Strategy",
+          "Content Editing",
+          "News Writing",
+          "Technical Writing",
+          "Copywriting",
+          "Content Management",
+          "Email Outreach",
+          "Digital Marketing",
+        ],
       },
       {
-        id: 3,
-        tech: "Surfer",
+        title: "SEO Tools",
+        list: [
+          "Ahrefs",
+          "Semrush",
+          "OpenSEO",
+          "Google Search Console",
+          "Google Analytics",
+          "Surfer SEO",
+          "Yoast",
+        ],
       },
       {
-        id: 4,
-        tech: "Yoast",
+        title: "Other Tools",
+        list: [
+          "Odoo",
+          "Hunter.io",
+          "WordPress",
+          "Elementor",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Google Docs/Sheets",
+        ],
       },
       {
-        id: 5,
-        tech: "GSC",
+        title: "AI Tools",
+        list: ["Claude", "ChatGPT", "Gemini", "Perplexity", "Jasper AI"],
       },
       {
-        id: 6,
-        tech: "HTML • CSS • JS",
+        title: "Industry Knowledge",
+        list: [
+          "Web Hosting",
+          "Web Development",
+          "Cryptocurrency and Web3",
+          "Cybersecurity",
+          "Artificial Intelligence (AI)",
+          "Enterprise Resource Planning (ERP)",
+        ],
+      },
+    ],
+  },
+  education: {
+    title: "Education",
+    degree: "Bachelor's Degree in English Language Education",
+    school: "Sanata Dharma University",
+    detail: "Yogyakarta, Indonesia · 2012 – 2017",
+  },
+  languages: {
+    title: "Languages",
+    list: [
+      { name: "Indonesian", level: "Native" },
+      {
+        name: "English",
+        level: "Professional working proficiency, Cambridge B2 First",
       },
     ],
   },
@@ -417,7 +508,7 @@ export const contactData = {
 export const pageMeta = {
   "/": {
     description:
-      "Blasius Yoga Puspa Krisanta is an SEO specialist with 4+ years of experience driving organic growth for ERP, AI, Web3, SaaS, and web development brands.",
+      "Blasius Yoga Puspa Krisanta is an SEO and digital marketing specialist with 5+ years of experience in SEO, GEO, and content writing for global technology companies.",
   },
   "/work": {
     description:

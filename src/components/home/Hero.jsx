@@ -12,10 +12,8 @@ export function Hero() {
       </p>
       <div>
         <h1 className="text-[2.375rem] leading-[1.03] font-bold tracking-tight lg:text-6xl">
-          {heroData.greeting}
-          <br />
-          <span className="text-accent">{heroData.specialty}</span>{" "}
-          {heroData.goal}
+          {heroData.promise}{" "}
+          <span className="text-accent">{heroData.promiseHighlight}</span>
         </h1>
         <p className="mt-4 max-w-[48ch] text-soft md:text-lg">
           {heroData.desc}
