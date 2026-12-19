@@ -197,18 +197,17 @@ export const hostingerArticles = [
   },
   {
     id: 2,
-    title:
-      "How to Create a WordPress Chat Room to Boost Website Engagement + Plugin Recommendations",
+    title: "How to update PHP in WordPress safely",
     description:
-      "Provides a step-by-step guide on creating a WordPress chat room to enhance website engagement, along with plugin recommendations for easy implementation.",
-    url: "https://www.hostinger.com/tutorials/how-to-create-wordpress-chatroom",
+      "Walks through updating PHP on a WordPress site in six steps, from checking compatibility and making a backup to testing the site after the update.",
+    url: "https://www.hostinger.com/tutorials/how-to-update-php-wordpress/",
   },
   {
     id: 3,
-    title: "How to sell stuff online: 9 steps for beginners",
+    title: "How to change the font color on WordPress using 4 simple methods",
     description:
-      "Offers a comprehensive 9-step guide for beginners on how to sell products online, covering everything from choosing a platform to marketing strategies for success.",
-    url: "https://www.hostinger.com/tutorials/how-to-sell-online",
+      "Explains four ways to change the font color in WordPress: the editor, the theme customizer, custom CSS, and a page builder.",
+    url: "https://www.hostinger.com/tutorials/change-wordpress-font-color/",
   },
 ];
 
