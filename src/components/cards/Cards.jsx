@@ -1,96 +1,36 @@
-import "./Cards.css";
-import {
-  workData,
-  bitdegreeArticles,
-  hostingerArticles,
-  wordpressArticles,
-} from "../../data";
+import { workData } from "../../data";
+import { Icon } from "../icon/Icon";
 
-function bitdegreeCard() {
+/** Decorative: always shown beside the company name. */
+export function CompanyLogo({ company, className = "size-12 p-1.5" }) {
+  const { logo, logoWidth, logoHeight } = workData.companies[company];
+
   return (
-    <section className="cards">
-      {bitdegreeArticles.map((article) => (
-        <div key={article.id} className="card bitdegree-articles">
-          <h3 className="card-title">{article.title}</h3>
-          <p className="card-text">{article.description}</p>
-          <div className="line-break-container">
-            <hr className="card-line-break" />
-          </div>
-          <a
-            href={article.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="read-article"
-          >
-            {workData.readMore.title}
-            <img
-              className="arrow-button"
-              src={workData.readMore.icon}
-              alt="Square arrow right up"
-            />
-          </a>
-        </div>
-      ))}
-    </section>
+    <span
+      className={`grid shrink-0 place-items-center rounded-xl bg-snow ${className}`}
+    >
+      <img src={logo} alt="" width={logoWidth} height={logoHeight} />
+    </span>
   );
 }
 
-function hostingerCard() {
+export function ArticleCard({ company, label, title, description, url }) {
   return (
-    <section className="cards">
-      {hostingerArticles.map((article) => (
-        <div key={article.id} className="card hostinger-articles">
-          <h3 className="card-title">{article.title}</h3>
-          <p className="card-text">{article.description}</p>
-          <div className="line-break-container">
-            <hr className="card-line-break" />
-          </div>
-          <a
-            href={article.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="read-article"
-          >
-            {workData.readMore.title}
-            <img
-              className="arrow-button"
-              src={workData.readMore.icon}
-              alt="Square arrow right up"
-            />
-          </a>
-        </div>
-      ))}
-    </section>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="tile group flex flex-col gap-3 transition-[border-color,translate] hover:border-accent motion-safe:hover:-translate-y-0.5"
+    >
+      <span className="flex items-center justify-between">
+        <CompanyLogo company={company} />
+        <span className="grid size-10 place-items-center rounded-xl bg-tile-raised transition-colors group-hover:bg-frost group-hover:text-ink">
+          <Icon name="arrow" />
+        </span>
+      </span>
+      <span className="eyebrow">{label}</span>
+      <h3 className="text-xl leading-snug font-semibold">{title}</h3>
+      <p className="text-[0.95rem] text-soft">{description}</p>
+    </a>
   );
 }
-
-function wordpressCard() {
-  return (
-    <section className="cards">
-      {wordpressArticles.map((article) => (
-        <div key={article.id} className="card wordpress-articles">
-          <h3 className="card-title">{article.title}</h3>
-          <p className="card-text">{article.description}</p>
-          <div className="line-break-container">
-            <hr className="card-line-break" />
-          </div>
-          <a
-            href={article.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="read-article"
-          >
-            {workData.readMore.title}
-            <img
-              className="arrow-button"
-              src={workData.readMore.icon}
-              alt="Square arrow right up"
-            />
-          </a>
-        </div>
-      ))}
-    </section>
-  );
-}
-
-export { bitdegreeCard, hostingerCard, wordpressCard };

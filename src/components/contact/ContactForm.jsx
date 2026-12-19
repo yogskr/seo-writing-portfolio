@@ -1,6 +1,15 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { contactData } from "../../data";
+import { Icon } from "../icon/Icon";
+import { FormField } from "./FormField";
+
+const formFields = [
+  { name: "name", type: "text" },
+  { name: "email", type: "email" },
+  { name: "subject", type: "text" },
+  { name: "message", multiline: true },
+];
 
 export function ContactForm({ emailjsConfig }) {
   const [formData, setFormData] = useState({
@@ -8,7 +17,6 @@ export function ContactForm({ emailjsConfig }) {
     email: "",
     subject: "",
     message: "",
-    company: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -72,7 +80,6 @@ export function ContactForm({ emailjsConfig }) {
         from_email: formData.email,
         subject: formData.subject,
         message: formData.message,
-        company: formData.company,
         to_email: emailjsConfig.toEmail,
       };
 
@@ -91,7 +98,6 @@ export function ContactForm({ emailjsConfig }) {
         email: "",
         subject: "",
         message: "",
-        company: "",
       });
     } catch (error) {
       console.error("EmailJS error:", error);
@@ -102,116 +108,47 @@ export function ContactForm({ emailjsConfig }) {
   };
 
   return (
-    <div className="contact-form">
-      <form onSubmit={handleSubmit} className="form">
-        <div className="form-group">
-          <label htmlFor="name" className="form-label">
-            {contactData.formFields.name.label} *
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleInputChange}
-            className={`form-input ${errors.name ? "error" : ""}`}
-            placeholder="Your full name"
-          />
-          {errors.name && <span className="error-message">{errors.name}</span>}
+    <form onSubmit={handleSubmit} className="flex flex-col items-start gap-5">
+      {formFields.map(({ name, type, multiline }) => (
+        <FormField
+          key={name}
+          name={name}
+          type={type}
+          multiline={multiline}
+          label={contactData.formFields[name].label}
+          placeholder={contactData.formFields[name].placeholder}
+          value={formData[name]}
+          error={errors[name]}
+          onChange={handleInputChange}
+        />
+      ))}
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="button bg-frost text-ink hover:brightness-108 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <Icon name="send" />
+        {isSubmitting ? "Sending..." : "Send Message"}
+      </button>
+
+      {submitStatus === "success" && (
+        <div
+          role="status"
+          className="w-full rounded-xl border border-positive bg-positive-tint p-4"
+        >
+          {contactData.sendButton.successMessage}
         </div>
+      )}
 
-        <div className="form-group">
-          <label htmlFor="email" className="form-label">
-            {contactData.formFields.email.label} *
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleInputChange}
-            className={`form-input ${errors.email ? "error" : ""}`}
-            placeholder="your.email@example.com"
-          />
-          {errors.email && (
-            <span className="error-message">{errors.email}</span>
-          )}
+      {submitStatus === "error" && (
+        <div
+          role="alert"
+          className="w-full rounded-xl border border-danger p-4 text-danger"
+        >
+          {contactData.sendButton.errorMessage}
         </div>
-
-        <div className="form-group">
-          <label htmlFor="subject" className="form-label">
-            {contactData.formFields.subject.label} *
-          </label>
-          <input
-            type="text"
-            id="subject"
-            name="subject"
-            value={formData.subject}
-            onChange={handleInputChange}
-            className={`form-input ${errors.subject ? "error" : ""}`}
-            placeholder="What's this about?"
-          />
-          {errors.subject && (
-            <span className="error-message">{errors.subject}</span>
-          )}
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="message" className="form-label">
-            {contactData.formFields.message.label} *
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleInputChange}
-            className={`form-textarea ${errors.message ? "error" : ""}`}
-            placeholder="Tell me more about your project or inquiry..."
-            rows="5"
-          />
-          {errors.message && (
-            <span className="error-message">{errors.message}</span>
-          )}
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="company" className="form-label">
-            {contactData.formFields.company.label}
-          </label>
-          <input
-            type="text"
-            id="company"
-            name="company"
-            value={formData.company}
-            onChange={handleInputChange}
-            className="form-input"
-            placeholder="Your company (optional)"
-          />
-        </div>
-
-        <button type="submit" disabled={isSubmitting} className="submit-button">
-          <p className="submit-text">
-            {isSubmitting ? "Sending..." : "Send Message"}
-          </p>
-          <img
-            className="paper-plane"
-            src={contactData.sendButton.icon}
-            alt=""
-          />
-        </button>
-
-        {submitStatus === "success" && (
-          <div className="success-message">
-            {contactData.sendButton.sucessMessage}
-          </div>
-        )}
-
-        {submitStatus === "error" && (
-          <div className="error-message">
-            {contactData.sendButton.errorMessage}
-          </div>
-        )}
-      </form>
-    </div>
+      )}
+    </form>
   );
 }

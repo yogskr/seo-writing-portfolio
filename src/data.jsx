@@ -1,61 +1,111 @@
-import submitIcon from "./assets/icons/arrow-right-square.svg";
-import readMoreIcon from "./assets/icons/square-up-right.svg";
-
 // Hero data
 export const heroData = {
-  title: "Blasius Yoga Puspa Krisanta",
-  description: "Hi, I'm ",
-  image: "yoga-krisanta.png",
+  status: "Open to work",
+  promise: "I help brands get found in",
+  promiseHighlight: "organic search and AI answers.",
+  desc: "SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development.",
+  author: "Blasius Yoga Puspa Krisanta",
+  role: "SEO & Digital Marketing Specialist · Doodex",
+  image: "yoga-krisanta-nord.webp",
+  imageWidth: 670,
+  imageHeight: 738,
+  contact: {
+    title: "Work with me",
+    url: "/contact",
+  },
+  downloadResume: {
+    title: "Resume",
+    link: "https://drive.google.com/file/d/1F4hqgSGBV9IjzXLu5PNvXi478bKhG0kQ/view",
+  },
 };
 
 // Navigation Bar data
 export const navData = {
   links: [
-    { id: "home", name: "Home", url: "/", icon: "fa-solid fa-cube nav-icon" },
+    { id: "home", name: "Home", url: "/", icon: "home" },
     {
       id: "work",
       name: "Work",
       url: "/work",
-      icon: "fa-solid fa-box-archive nav-icon",
+      icon: "archive",
     },
     {
       id: "resume",
       name: "Resume",
       url: "/resume",
-      icon: "fa-solid fa-briefcase nav-icon",
+      icon: "briefcase",
     },
     {
       id: "contact",
       name: "Contact",
       url: "/contact",
-      icon: "fa-solid fa-paper-plane nav-icon",
+      icon: "send",
     },
   ],
+
+  brand: "yoga.krisanta",
+  navTitle: "seo specialist",
 };
 
 // Home page data
 export const homeData = {
-  title: "Explaining Technology, One Article at a Time",
-  description:
-    "Technology moves fast, and good explanations matter. I specialized in SEO article creation that cover AI, Web3, web development, and digital marketing.",
+  experience: {
+    title: "Experience",
+    value: "5+ yrs",
+  },
+  publishers: {
+    title: "Publishers",
+  },
+  specialty: {
+    title: "Specialty",
+    desc: "Technology moves fast. Good explanations matter.",
+    niches: ["ERP", "AI", "Web3", "Cybersecurity", "Web Hosting", "Web Dev"],
+  },
+  work: {
+    title: "Selected work",
+    link: { title: "See all", url: "/work" },
+  },
+  resume: {
+    title: "Experience & tools",
+    rolesTitle: "Recent roles",
+    // Ids from resumeData.work.jobs, in display order
+    roleIds: [7, 6, 3, 2],
+    link: { title: "Full resume", url: "/resume" },
+  },
+  contact: {
+    title: "Let's make your content rank.",
+    link: { title: "Get in touch", url: "/contact" },
+  },
 };
 
 // Work data
 export const workData = {
   header: {
     title: "Work",
-    description:
-      "Published and ranking articles from companies I've worked for",
+    description: "published & ranking articles",
   },
-  companies: ["BitDegree", "Hostinger", "WordPress"],
-  logos: {
-    bitdegree: "bitdegree.png",
-    hostinger: "hostinger.png",
-    wordpress: "wordpress.png",
-  },
-  readMore: {
-    title: "Read More",
-    icon: readMoreIcon,
+  companies: {
+    bitdegree: {
+      title: "BitDegree",
+      desc: "Web3 Learning Platform",
+      logo: "bitdegree.webp",
+      logoWidth: 300,
+      logoHeight: 203,
+    },
+    hostinger: {
+      title: "Hostinger",
+      desc: "Web Hosting Provider",
+      logo: "hostinger.webp",
+      logoWidth: 375,
+      logoHeight: 254,
+    },
+    wordpress: {
+      title: "WordPress.org",
+      desc: "Open-Source Content Management System",
+      logo: "wordpress.webp",
+      logoWidth: 320,
+      logoHeight: 240,
+    },
   },
 };
 
@@ -78,7 +128,7 @@ export const bitdegreeArticles = [
     id: 3,
     title: "Hashmart Review",
     description:
-      "Reviews Hashmart cloud mining, covering features, pricing, profitability, and user feedback, including concerns about withdrawals and service reliability.",
+      "Reviews Hashmart cloud mining, covering features, pricing, profitability, and user feedback, including concerns about withdrawals and reliability.",
     url: "https://www.bitdegree.org/crypto/hashmart-review",
   },
 ];
@@ -133,125 +183,252 @@ export const wordpressArticles = [
   },
 ];
 
-// Resume data
+// Articles shown on the Home page, with shorter copy than on the Work page
+export const featuredArticles = [
+  {
+    company: "hostinger",
+    label: "Hostinger · Tutorial",
+    title: "Shared vs Managed WordPress Hosting",
+    description: "Differences, benefits and drawbacks to help readers choose.",
+    url: hostingerArticles[0].url,
+  },
+  {
+    company: "bitdegree",
+    label: "BitDegree · Review",
+    title: "14 Best Crypto Telegram Groups in 2026",
+    description: "Signals, insights, pros and risks of top crypto communities.",
+    url: bitdegreeArticles[0].url,
+  },
+  {
+    company: "wordpress",
+    label: "WordPress.org · Docs",
+    title: "Post Template block",
+    description: "Custom post layouts with the block editor, explained.",
+    url: wordpressArticles[1].url,
+  },
+];
+
+// Resume data, kept in line with the CV (the About text is more personal)
 export const resumeData = {
   header: {
     title: "Resume",
-    description: "My work experience, skills, and tech stack",
+    description: "experience ▪ skills ▪ education",
   },
   about: {
-    title: "About Me",
+    title: "About",
     description:
-      "SEO content specialist focusing on search-optimized content creation to support organic traffic growth and search visibility.",
+      "Technology moves fast, and good explanations matter. I'm part writer, part editor, part search nerd, with 5+ years of making complicated tech easy to find and easy to read, across web hosting, Web3, AI, and ERP. I start with what people are searching for, write something worth their time, then refine it with on-page SEO and generative engine optimization (GEO).",
+  },
+  experience: {
+    title: "experience",
+    description: "5+ years",
   },
   work: {
     title: "Work Experience",
     jobs: [
       {
-        id: 1,
-        company: "BitDegree",
-        role: "News Writer and Editor",
-        duration: "Nov 2024 - Feb 2026",
+        id: 7,
+        company: "Doodex (Odoo Official Partner)",
+        role: "SEO & Digital Marketing Specialist",
+        location: "Yogyakarta, Indonesia (On-site)",
+        duration: "July 2026 – Present",
         description: [
-          "Produced 16 SEO-optimized news articles per day about cryptocurrencies, crypto exchanges, cybersecurity, and AI",
-          "Created announcements to help attract more users to participate in the company's campaigns",
-          "Used Google Search Console to research trends and monitor traffic growth per article",
-          "Edited and optimized articles for SEO structure, clarity, and readability before publication",
-          "Leveraged ChatGPT and Perplexity to help research the latest breaking news",
-        ],
-      },
-      {
-        id: 2,
-        company: "BitDegree",
-        role: "SEO Content Writer",
-        duration: "May 2024 - Nov 2024",
-        description: [
-          "Created SEO-optimized articles, including tutorials and reviews about cryptocurrencies, crypto exchanges, and money transfer platforms",
-          "Implemented on-page SEO best practices, including keyword placement, heading structure, and internal linking",
-          "Produced evergreen content aligned with audience needs and search intent",
-          "Supported organic search visibility through consistent content production",
-        ],
-      },
-      {
-        id: 3,
-        company: "Self-Employed",
-        role: "Freelance SEO Content Writer",
-        duration: "Aug 2023 - Now",
-        description: [
-          "Created SEO-optimized articles and blog content for various clients and industries",
-          "Applied keyword research and SEO best practices to improve content performance",
-          "Adapted writing style to match client brand voice and target audience",
-          "Used ChatGPT, Gemini, and Perplexity to help research keywords",
+          "Grew the company website's organic traffic and AI search citations through on-page optimization, keyword research, and SEO/GEO-optimized content",
+          "Developed SEO strategies with the marketing team, using keyword research and competitor analysis to identify growth opportunities",
+          "Planned and produced B2B content on Enterprise Resource Planning (ERP) and Odoo solutions, including client case studies",
+          "Created module landing pages and managed product descriptions on the Odoo Apps Store",
+          "Generated leads through personalized email outreach using Odoo CRM and Hunter.io",
+          "Used Odoo CRM, Projects, Knowledge, Documents, and Timesheets for project management",
         ],
       },
       {
         id: 4,
-        company: "WordPress",
-        role: "Documentation Contributor",
-        duration: "Sept 2022 - Aug 2023",
+        company: "Self-Employed",
+        role: "SEO Content Writer (Freelance)",
+        location: "Remote",
+        duration: "Aug 2023 – Present",
         description: [
-          "Contributed to official WordPress documentation by creating and updating technical content for new features, blocks, and settings",
-          "Translated technical concepts into user-friendly documentation to improve usability and accessibility",
-          "Collaborated with global open-source contributors to support documentation quality and consistency",
-        ],
-      },
-      {
-        id: 5,
-        company: "Hostinger",
-        role: "SEO Content Writer",
-        duration: "Aug 2021 - Aug 2023",
-        description: [
-          "Produced SEO-optimized tutorials and blog content focused on web hosting, website development, and digital marketing",
-          "Conducted keyword research and applied SEO best practices to improve search visibility",
-          "Optimized content using Surfer SEO to align with SEO performance standards",
-          "Collaborated with the editorial team to maintain content quality and workflow",
+          "Created SEO-optimized articles and blog content for clients across multiple industries",
+          "Applied keyword research and SEO best practices to improve content performance",
+          "Adapted writing style to each client's brand voice and target audience",
+          "Used ChatGPT, Gemini, and Perplexity to speed up keyword and topic research",
         ],
       },
       {
         id: 6,
-        company: "Saung Writer",
-        role: "Part-Time SEO Content Writer",
-        duration: "June - Aug 2021",
+        company: "BitDegree",
+        role: "News Writer & Editor",
+        location: "Remote",
+        duration: "Nov 2024 – Feb 2026",
         description: [
-          "Produced SEO-friendly content across business, technology, and digital marketing topics",
-          "Optimized content using Yoast SEO",
-          "Published and managed articles using WordPress CMS",
+          "Produced 16 SEO-optimized news articles per day on cryptocurrency, crypto exchanges, Web3, cybersecurity, and AI, aligned with keyword trends and search intent",
+          "Used Google Search Console to identify trending topics and monitor organic traffic per article",
+          "Edited and optimized articles for SEO structure, clarity, and readability before publishing via CMS",
+          "Wrote campaign announcements that encouraged users to join company campaigns",
+          "Used ChatGPT and Perplexity to accelerate breaking-news research",
+        ],
+      },
+      {
+        id: 5,
+        company: "BitDegree",
+        role: "SEO Content Writer",
+        location: "Remote",
+        duration: "May 2024 – Nov 2024",
+        description: [
+          "Created SEO-optimized tutorials and reviews on cryptocurrencies, crypto exchanges, and money transfer platforms based on keyword research and content strategy",
+          "Implemented on-page SEO, including keyword placement, heading structure, and internal linking",
+          "Produced evergreen content aligned with audience needs and search intent",
+        ],
+      },
+      {
+        id: 3,
+        company: "WordPress.org (Five for the Future)",
+        role: "Documentation Contributor",
+        location: "Remote",
+        duration: "Sept 2022 – Oct 2023",
+        description: [
+          "Created and updated official WordPress documentation for new features, blocks (Comments Title, Post Template, Pocket Casts Embed), and settings",
+          "Translated technical features into clear, user-friendly documentation and kept it current with the latest WordPress releases",
+          "Collaborated with global open-source contributors to maintain documentation quality and consistency",
+        ],
+      },
+      {
+        id: 2,
+        company: "Hostinger International",
+        role: "SEO Content Writer",
+        location: "Remote",
+        duration: "Aug 2021 – Aug 2023",
+        description: [
+          "Wrote SEO-optimized tutorials and blogs on web hosting, web development, and digital marketing",
+          "Conducted keyword research and applied SEO best practices to improve search visibility",
+          "Optimized content with Surfer SEO to meet SEO performance standards",
+          "Collaborated with editorial and SEO teams to maintain content quality and workflow",
+          "Used ChatGPT and Jasper AI to support research, editing, and optimization",
+        ],
+      },
+      {
+        id: 1,
+        company: "Saung Writer",
+        role: "English and Indonesian SEO Content Writer",
+        location: "Yogyakarta, Indonesia (Remote, Part-time)",
+        duration: "June 2021 – Aug 2021",
+        description: [
+          "Produced SEO-friendly content on business, technology, and digital marketing topics",
+          "Optimized content with Yoast SEO and published articles in WordPress CMS",
+        ],
+      },
+      {
+        id: 8,
+        company: "Alene and Teams",
+        role: "Content Writer",
+        location: "Yogyakarta, Indonesia",
+        duration: "June 2016 – June 2017",
+        description: [
+          "Wrote English and Indonesian articles for clients on travel, fashion, technology, and entertainment",
+          "Coordinated with editors throughout the content production process",
         ],
       },
     ],
   },
+  // Main tools, shown on the Home page
   techStack: {
     title: "Tech Stack",
     list: [
+      { id: 1, tech: "WordPress" },
+      { id: 2, tech: "Search Console" },
+      { id: 3, tech: "Google Analytics" },
+      { id: 4, tech: "Surfer SEO" },
+      { id: 5, tech: "Ahrefs" },
+      { id: 6, tech: "Semrush" },
+      { id: 7, tech: "Claude" },
+      { id: 8, tech: "ChatGPT" },
+    ],
+  },
+  skills: {
+    title: "Skills",
+    groups: [
       {
-        id: 1,
-        tech: "WordPress",
-        icon: "fa-brands fa-wordpress",
+        title: "SEO",
+        list: [
+          "Search Engine Optimization (SEO)",
+          "Generative Engine Optimization (GEO)",
+          "Keyword Research",
+          "Competitor Analysis",
+          "On-Page SEO",
+          "Search Intent Analysis",
+          "Internal Linking",
+          "Content Optimization",
+        ],
       },
       {
-        id: 2,
-        tech: "Elementor",
-        icon: "fa-brands fa-elementor",
+        title: "Content & Marketing",
+        list: [
+          "SEO Content Writing",
+          "Content Strategy",
+          "Content Editing",
+          "News Writing",
+          "Technical Writing",
+          "Copywriting",
+          "Content Management",
+          "Email Outreach",
+          "Digital Marketing",
+        ],
       },
       {
-        id: 3,
-        tech: "Surfer SEO",
-        icon: "fa-brands fa-sistrix",
+        title: "SEO Tools",
+        list: [
+          "Ahrefs",
+          "Semrush",
+          "OpenSEO",
+          "Google Search Console",
+          "Google Analytics",
+          "Surfer SEO",
+          "Yoast",
+        ],
       },
       {
-        id: 4,
-        tech: "Yoast SEO",
-        icon: "fa-brands fa-yoast",
+        title: "Other Tools",
+        list: [
+          "Odoo",
+          "Hunter.io",
+          "WordPress",
+          "Elementor",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Google Docs/Sheets",
+        ],
       },
       {
-        id: 5,
-        tech: "Google Search Console",
-        icon: "fa-brands fa-google",
+        title: "AI Tools",
+        list: ["Claude", "ChatGPT", "Gemini", "Perplexity", "Jasper AI"],
       },
       {
-        id: 6,
-        tech: "HTML • CSS • JavaScript",
-        icon: "fa-solid fa-code",
+        title: "Industry Knowledge",
+        list: [
+          "Web Hosting",
+          "Web Development",
+          "Cryptocurrency and Web3",
+          "Cybersecurity",
+          "Artificial Intelligence (AI)",
+          "Enterprise Resource Planning (ERP)",
+        ],
+      },
+    ],
+  },
+  education: {
+    title: "Education",
+    degree: "Bachelor's Degree in English Language Education",
+    school: "Sanata Dharma University",
+    detail: "Yogyakarta, Indonesia · 2012 – 2017",
+  },
+  languages: {
+    title: "Languages",
+    list: [
+      { name: "Indonesian", level: "Native" },
+      {
+        name: "English",
+        level: "Professional working proficiency, Cambridge B2 First",
       },
     ],
   },
@@ -260,15 +437,15 @@ export const resumeData = {
 // Contact data
 export const contactData = {
   header: {
-    title: "Get in Touch",
-    description:
-      "Let's discuss work opportunity, writing projects, and collaborations.",
+    title: "Work With Me",
+    description: "jobs ▪ projects",
   },
   formFields: {
+    title: "Get In Touch",
     name: {
       label: "Name",
       type: "text",
-      placeholder: "Your full name",
+      placeholder: "How may I refer to you?",
       required: true,
     },
     email: {
@@ -280,7 +457,7 @@ export const contactData = {
     subject: {
       label: "Subject",
       type: "text",
-      placeholder: "What's this about?",
+      placeholder: "What is this about?",
       required: true,
     },
     message: {
@@ -289,38 +466,60 @@ export const contactData = {
       placeholder: "Tell me more about your project or inquiry...",
       required: true,
     },
-    company: {
-      label: "Company/Organization",
-      type: "text",
-      placeholder: "Your company (optional)",
-      required: false,
-    },
   },
   directContact: {
+    title: ["Email", "Social"],
     email: "yogakrisanta@gmail.com",
     socialLinks: [
       {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/yogakrisanta/",
-        icon: "fa-brands fa-linkedin",
+        icon: "linkedin",
       },
       {
-        name: "Twitter",
+        name: "Threads",
         url: "https://www.threads.net/yogskr",
-        icon: "fa-brands fa-square-threads",
+        icon: "threads",
       },
       {
         name: "GitHub",
         url: "https://www.github.com/yogskr",
-        icon: "fa-brands fa-github",
+        icon: "github",
       },
     ],
   },
   sendButton: {
-    icon: submitIcon,
-    sucessMessage:
+    successMessage:
       "Thank you! Your message has been sent successfully. I'll get back to you soon.",
     errorMessage:
       "Sorry, there was an error sending your message. Please try again or contact me directly.",
+  },
+  availability: {
+    title: "Availability",
+    description: [
+      { id: 1, name: "Full-Time" },
+      { id: 2, name: "Contract" },
+      { id: 4, name: "Freelance" },
+    ],
+  },
+};
+
+// Meta description for each route (the "/" entry matches index.html)
+export const pageMeta = {
+  "/": {
+    description:
+      "Blasius Yoga Puspa Krisanta is an SEO and digital marketing specialist with 5+ years of experience in SEO, GEO, and content writing for global technology companies.",
+  },
+  "/work": {
+    description:
+      "Published and ranking SEO articles by Blasius Yoga Puspa Krisanta for BitDegree, Hostinger, and WordPress.org.",
+  },
+  "/resume": {
+    description:
+      "Resume of Blasius Yoga Puspa Krisanta: SEO & Digital Marketing Specialist at Doodex, an Odoo Official Partner, and former news writer and editor at BitDegree.",
+  },
+  "/contact": {
+    description:
+      "Work with Blasius Yoga Puspa Krisanta on SEO content and strategy. Send a project inquiry or connect on LinkedIn, Threads, or GitHub.",
   },
 };

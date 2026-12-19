@@ -1,32 +1,26 @@
-export function ContactInfo({ contactData }) {
-  return (
-    <div className="contact-info">
-      <div className="contact-email">
-        <h3 className="contact-section-title">Email</h3>
-        <div className="contact-link email-link">
-          <a href={`mailto:${contactData.directContact.email}`}>
-            {contactData.directContact.email}
-          </a>
-        </div>
-      </div>
+import { SocialLinks } from "./SocialLinks";
 
-      <div className="contact-social-media">
-        <h3 className="contact-section-title">Social Media</h3>
-        <div className="social-links">
-          {contactData.directContact.socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              title={link.name}
-            >
-              <i className={link.icon}></i>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
+export function ContactInfo({ contactData }) {
+  const [emailTitle, socialTitle] = contactData.directContact.title;
+
+  return (
+    <>
+      {/* email */}
+      <section className="tile">
+        <h2 className="eyebrow">{emailTitle}</h2>
+        <a
+          href={`mailto:${contactData.directContact.email}`}
+          className="mt-2 inline-flex min-h-11 items-center text-lg font-semibold break-all text-accent underline-offset-4 hover:underline"
+        >
+          {contactData.directContact.email}
+        </a>
+      </section>
+
+      {/* social media */}
+      <section className="tile">
+        <h2 className="eyebrow mb-3">{socialTitle}</h2>
+        <SocialLinks linkClassName="bg-tile-raised hover:bg-frost hover:text-ink" />
+      </section>
+    </>
   );
 }
