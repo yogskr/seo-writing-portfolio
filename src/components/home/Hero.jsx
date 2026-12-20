@@ -30,7 +30,7 @@ export function Hero() {
             className="button grow bg-frost text-ink hover:brightness-108 md:grow-0"
           >
             {heroData.contact.title}
-            <Icon name="arrow" />
+            <Icon name="next" />
           </a>
           <DownloadResumeButton />
         </div>

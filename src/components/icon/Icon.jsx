@@ -16,6 +16,7 @@ const ICON_SHAPES = {
   ),
   send: <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />,
   arrow: <path d="M7 17 17 7M8 7h9v9" />,
+  next: <path d="M5 12h14M13 6l6 6-6 6" />,
   download: <path d="M12 3v12m-5-5 5 5 5-5M5 21h14" />,
   sun: (
     <>

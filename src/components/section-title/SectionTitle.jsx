@@ -18,7 +18,7 @@ export function MoreLink({ title, url }) {
       className="flex min-h-11 w-fit shrink-0 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
     >
       {title}
-      <Icon name="arrow" />
+      <Icon name="next" />
     </a>
   );
 }
