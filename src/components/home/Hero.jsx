@@ -47,7 +47,7 @@ export function Hero() {
 /** Stays dark in both themes because the portrait has a dark background. */
 export function Portrait() {
   return (
-    <figure className="portrait relative aspect-square overflow-hidden rounded-[1.25rem] border border-line bg-ink md:col-span-5 md:aspect-auto">
+    <figure className="portrait relative aspect-4/3 overflow-hidden rounded-[1.25rem] border border-line bg-ink md:col-span-5 md:aspect-auto">
       <img
         src={heroData.image}
         srcSet={PORTRAIT_SRCSET}
@@ -56,9 +56,9 @@ export function Portrait() {
         width={heroData.imageWidth}
         height={heroData.imageHeight}
         fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-top"
+        className="absolute inset-0 size-full object-cover object-[50%_35%] md:object-top"
       />
-      <figcaption className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-xl bg-ink/90 px-3.5 py-2 text-snow">
+      <figcaption className="absolute bottom-3.5 left-3.5 max-w-42 md:max-w-[calc(100%-1.75rem)] rounded-xl bg-ink/90 px-3.5 py-2 text-snow">
         <span className="block text-[0.95rem] font-bold">
           {heroData.author}
         </span>

@@ -1,6 +1,6 @@
-import { featuredArticles, heroData, homeData, resumeData } from "../../data";
+import { featuredArticles, homeData, resumeData } from "../../data";
 import { ArticleCard } from "../cards/Cards";
-import { Icon } from "../icon/Icon";
+import { DownloadResumeButton } from "../resume/DownloadResumeButton";
 import { SectionTitle } from "../section-title/SectionTitle";
 
 const recentRoles = homeData.about.roleIds.map((roleId) =>
@@ -35,8 +35,6 @@ export function SelectedWork() {
 }
 
 function Bio() {
-  const { downloadResume } = heroData;
-
   return (
     <section
       aria-label="Short bio"
@@ -54,15 +52,9 @@ function Bio() {
           </li>
         ))}
       </ul>
-      <a
-        href={downloadResume.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="button mt-3 border border-line bg-tile-raised hover:bg-line"
-      >
-        <Icon name="download" />
-        {downloadResume.title}
-      </a>
+      <div className="mt-3 flex">
+        <DownloadResumeButton />
+      </div>
     </section>
   );
 }

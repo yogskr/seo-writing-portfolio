@@ -3,6 +3,7 @@ export function FormField({
   label,
   placeholder,
   type = "text",
+  autoComplete,
   multiline = false,
   value,
   error,
@@ -20,6 +21,7 @@ export function FormField({
         {...(multiline ? { rows: "5" } : { type })}
         id={name}
         name={name}
+        autoComplete={autoComplete}
         value={value}
         onChange={onChange}
         aria-invalid={Boolean(error)}

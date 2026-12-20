@@ -46,8 +46,6 @@ function CompanySection({ company, articles }) {
         {articles.map((article) => (
           <ArticleCard
             key={article.id}
-            company={company}
-            label={title}
             title={article.title}
             description={article.description}
             url={article.url}
