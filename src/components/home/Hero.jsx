@@ -1,5 +1,6 @@
 import { heroData } from "../../data";
 import { Icon } from "../icon/Icon";
+import { DownloadResumeButton } from "../resume/DownloadResumeButton";
 
 const PORTRAIT_SRCSET = [
   `${heroData.imageSmall} ${heroData.imageSmallWidth}w`,
@@ -31,15 +32,7 @@ export function Hero() {
             {heroData.contact.title}
             <Icon name="arrow" />
           </a>
-          <a
-            href={heroData.downloadResume.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button grow border border-line bg-tile-raised hover:bg-line md:grow-0"
-          >
-            <Icon name="download" />
-            {heroData.downloadResume.title}
-          </a>
+          <DownloadResumeButton />
         </div>
       </div>
     </section>

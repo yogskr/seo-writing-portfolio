@@ -1,5 +1,6 @@
 import { PageHeader } from "../page-header/PageHeader";
 import { resumeData } from "../../data";
+import { DownloadResumeButton } from "./DownloadResumeButton";
 
 export function Resume() {
   return (
@@ -8,7 +9,9 @@ export function Resume() {
         <PageHeader
           title={resumeData.header.title}
           description={resumeData.header.description}
-        />
+        >
+          <DownloadResumeButton />
+        </PageHeader>
       </div>
 
       {/* About Me */}

@@ -24,8 +24,9 @@ export const heroData = {
     url: "/contact",
   },
   downloadResume: {
-    title: "Resume",
-    link: "https://drive.google.com/file/d/1F4hqgSGBV9IjzXLu5PNvXi478bKhG0kQ/view",
+    title: "Download CV",
+    // Google Drive's direct-download address, so the file can be replaced there
+    link: "https://drive.google.com/uc?export=download&id=1F4hqgSGBV9IjzXLu5PNvXi478bKhG0kQ",
   },
 };
 
