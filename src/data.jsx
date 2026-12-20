@@ -57,7 +57,7 @@ export const navData = {
     { id: "contact", name: "Contact", url: "/contact", icon: "send" },
   ],
 
-  brand: "yoga.krisanta",
+  brand: { boldName: "yoga", restOfName: "on page" },
   navTitle: "seo specialist",
 };
 
