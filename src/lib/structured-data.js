@@ -37,7 +37,7 @@ export function createPerson(site) {
       "@type": "CollegeOrUniversity",
       name: resumeData.education.school,
     },
-    knowsAbout: homeData.specialty.niches,
+    knowsAbout: [...siteData.expertise, ...homeData.specialty.niches],
     sameAs: contactData.directContact.socialLinks.map((link) => link.url),
   };
 }

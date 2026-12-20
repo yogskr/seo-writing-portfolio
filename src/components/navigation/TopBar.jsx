@@ -5,7 +5,7 @@ import { NavLinks } from "./NavLinks";
 export function TopBar({ currentPath }) {
   return (
     <header className="z-30 mb-3 flex items-center justify-between rounded-2xl border border-line bg-tile py-2 pr-2 pl-4 md:sticky md:top-3 md:mb-4 md:rounded-full md:pl-5.5">
-      <a href="/" className="flex items-center gap-2.5 font-bold">
+      <a href="/" className="flex min-h-11 items-center gap-2.5 font-bold">
         <span className="size-2.5 rounded-[3px] bg-frost" aria-hidden="true" />
         {navData.brand}
       </a>
