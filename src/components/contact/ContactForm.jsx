@@ -14,8 +14,8 @@ const emailjsConfig = {
 };
 
 const formFields = [
-  { name: "name", type: "text" },
-  { name: "email", type: "email" },
+  { name: "name", type: "text", autoComplete: "name" },
+  { name: "email", type: "email", autoComplete: "email" },
   { name: "subject", type: "text" },
   { name: "message", multiline: true },
 ];
@@ -124,11 +124,12 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="flex flex-col items-start gap-5"
     >
-      {formFields.map(({ name, type, multiline }) => (
+      {formFields.map(({ name, type, autoComplete, multiline }) => (
         <FormField
           key={name}
           name={name}
           type={type}
+          autoComplete={autoComplete}
           multiline={multiline}
           label={contactData.formFields[name].label}
           placeholder={contactData.formFields[name].placeholder}
