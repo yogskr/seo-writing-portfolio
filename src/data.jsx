@@ -59,7 +59,7 @@ export const navData = {
     },
   ],
 
-  brand: "yoga.krisanta",
+  brand: { boldName: "yoga", restOfName: "on page" },
   navTitle: "seo specialist",
 };
 
