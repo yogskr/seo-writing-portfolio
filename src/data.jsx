@@ -4,6 +4,11 @@ export const siteData = {
   locality: "Yogyakarta",
   countryCode: "ID",
   role: "SEO & Digital Marketing Specialist",
+  // Listed in structured data before the niches in homeData.specialty
+  expertise: [
+    "Search engine optimization (SEO)",
+    "Generative engine optimization (GEO)",
+  ],
 };
 
 // Hero data
