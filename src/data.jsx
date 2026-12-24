@@ -454,6 +454,8 @@ export const contactData = {
   header: {
     title: "Work With Me",
     description: "jobs ▪ projects",
+    intro:
+      "I'm open to remote roles and projects with companies anywhere: full-time, contract, or freelance. I write and optimize content for organic search and AI answers, and I audit sites to find what holds them back. I work from Indonesia (UTC+7).",
   },
   formFields: {
     title: "Get In Touch",

@@ -10,7 +10,9 @@ const { header, formFields, availability } = contactData;
 
 <BaseLayout {...pageMeta.contact} pageType="ContactPage">
   <div class="flex flex-col gap-3 md:gap-4">
-    <PageHeader title={header.title} description={header.description} />
+    <PageHeader title={header.title} description={header.description}>
+      <p class="max-w-[60ch] text-soft md:text-lg">{header.intro}</p>
+    </PageHeader>
 
     {/* Email comes before the form on mobile and beside it from 48rem */}
     <div class="grid grid-cols-1 gap-3 md:grid-cols-3 md:grid-rows-[auto_auto_1fr] md:gap-4">
