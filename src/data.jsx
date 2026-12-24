@@ -16,7 +16,7 @@ export const heroData = {
   status: "Open to work",
   promise: "I help brands get found in",
   promiseHighlight: "organic search and AI answers.",
-  desc: "SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development.",
+  desc: "SEO specialist who audits sites and optimizes content on ERP, AI, Web3, web hosting, and web development for search engines and AI answers.",
   author: "Blasius Yoga Puspa Krisanta",
   role: siteData.role,
   image: "/yoga-krisanta-nord.webp",
