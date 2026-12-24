@@ -526,7 +526,7 @@ export const pageMeta = {
   home: {
     title: "Yoga Krisanta | SEO & Digital Marketing Specialist",
     description:
-      "Blasius Yoga Puspa Krisanta is an SEO and digital marketing specialist with 5+ years of experience in SEO, GEO, and content writing for global technology companies.",
+      "Blasius Yoga Puspa Krisanta, SEO specialist who audits sites, optimizes content to rank, and adapts it for AI answers with generative engine optimization.",
   },
   work: {
     title: "Published Work | Yoga Krisanta",
