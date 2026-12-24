@@ -17,7 +17,7 @@ export const heroData = {
   status: "Open to work",
   promise: "I help brands get found in",
   promiseHighlight: "organic search and AI answers.",
-  desc: "I'm Yoga, an SEO and digital marketing specialist with 5+ years of writing and optimizing content on ERP, AI, Web3, web hosting and web development. I write about SEO, GEO, content audits and content writing.",
+  desc: "SEO specialist who audits sites and optimizes content on ERP, AI, Web3, web hosting, and web development for search engines and AI answers.",
   author: "Blasius Yoga Puspa Krisanta",
   role: siteData.role,
   image: "/yoga-krisanta-nord.webp",
@@ -485,6 +485,8 @@ export const contactData = {
   header: {
     title: "Work With Me",
     description: "jobs ▪ projects",
+    intro:
+      "I'm open to remote roles and projects with companies anywhere: full-time, contract, or freelance. I write and optimize content for organic search and AI answers, and I audit sites to find what holds them back. I work from Indonesia (UTC+7).",
   },
   formFields: {
     title: "Get In Touch",
@@ -555,7 +557,7 @@ export const pageMeta = {
   home: {
     title: "Yoga Krisanta | SEO & Digital Marketing Specialist",
     description:
-      "Blasius Yoga Puspa Krisanta is an SEO and digital marketing specialist with 5+ years of experience in SEO, GEO, and content writing for global technology companies.",
+      "Blasius Yoga Puspa Krisanta, SEO specialist who audits sites, optimizes content to rank, and adapts it for AI answers with generative engine optimization.",
   },
   blog: {
     title: "Blog on SEO, GEO and Content | Yoga Krisanta",
