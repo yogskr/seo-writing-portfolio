@@ -1,4 +1,3 @@
-import { navData } from "../../data";
 import { BrandLogo } from "../brand/BrandLogo";
 import { ThemeSwitch } from "../theme/ThemeSwitch";
 import { NavLinks } from "./NavLinks";
@@ -14,14 +13,11 @@ export function TopBar({ currentPath }) {
           navId="top-nav"
           currentPath={currentPath}
           listClassName="flex gap-1"
-          linkClassName="gap-2 px-3 py-2.5 max-lg:[&_svg]:hidden lg:px-4"
+          linkClassName="gap-2 px-3 py-2.5 lg:px-4"
           pillClassName="rounded-full"
         />
       </nav>
-      <div className="flex items-center gap-4">
-        <span className="eyebrow hidden xl:inline">{navData.navTitle}</span>
-        <ThemeSwitch />
-      </div>
+      <ThemeSwitch />
     </header>
   );
 }

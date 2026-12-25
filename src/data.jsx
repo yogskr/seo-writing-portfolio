@@ -58,7 +58,6 @@ export const navData = {
   ],
 
   brand: { boldName: "yoga", restOfName: "on page" },
-  navTitle: "seo specialist",
 };
 
 // Home page data
