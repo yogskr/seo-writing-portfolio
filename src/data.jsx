@@ -69,7 +69,7 @@ export const homeData = {
     value: "5+ yrs",
   },
   publishers: {
-    title: "Publishers",
+    title: "Worked with",
   },
   specialty: {
     title: "Specialty",
@@ -231,7 +231,7 @@ export const resumeData = {
   about: {
     title: "About",
     description:
-      "Technology moves fast, and good explanations matter. I'm part writer, part editor, part search nerd, with 5+ years of making complicated tech easy to find and easy to read, across web hosting, Web3, AI, and ERP. I start with what people are searching for, write something worth their time, then refine it with on-page SEO and generative engine optimization (GEO).",
+      "Technology moves fast, and good explanations matter. I'm part writer, part editor, part search nerd, making complicated tech easy to find and easy to read, across web hosting, Web3, AI, and ERP. I start with what people are searching for, write something worth their time, then refine it with on-page SEO and generative engine optimization (GEO).",
   },
   experience: {
     title: "experience",
