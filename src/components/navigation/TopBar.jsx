@@ -1,4 +1,3 @@
-import { navData } from "../../data";
 import { BrandLogo } from "../brand/BrandLogo";
 import { ThemeSwitch } from "../theme/ThemeSwitch";
 import { NavLinks } from "./NavLinks";
@@ -18,10 +17,7 @@ export function TopBar({ currentPath }) {
           pillClassName="rounded-full"
         />
       </nav>
-      <div className="flex items-center gap-4">
-        <span className="eyebrow hidden lg:inline">{navData.navTitle}</span>
-        <ThemeSwitch />
-      </div>
+      <ThemeSwitch />
     </header>
   );
 }
