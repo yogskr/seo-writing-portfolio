@@ -69,7 +69,7 @@ export const homeData = {
     value: "5+ yrs",
   },
   publishers: {
-    title: "Publishers",
+    title: "Worked with",
   },
   specialty: {
     title: "Specialty",
